@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>OH My Tree! ต้นนี้ต้องจึ้ง 🎄</title>
+<meta name="claude:search" content="กิจกรรมตกแต่งต้นคริสต์มาสดิจิทัลสำหรับจอทีวีทัชสกรีน เลือกต้นไม้ แตะของตกแต่งแล้วระบบวางบนต้นให้อัตโนมัติหรือลากไปวางเอง พิมพ์ข้อความของตัวเองพร้อมเลือกฟอนต์ สี และสไตล์ สร้างตัวละครเสมือนตัวเอง (สีผิว ทรงผม ชุด หมวก ท่าทาง) มายืนถ่ายรูปกับต้นคริสต์มาส แล้วบันทึกภาพเป็นที่ระลึก A touchscreen Christmas tree decorating kiosk with custom text stickers and an avatar maker for photos.">
+<meta name="description" content="ตกแต่งต้นคริสต์มาสบนจอทัชสกรีน พิมพ์ข้อความเอง สร้างตัวละครของตัวเองมาถ่ายรูปกับต้นไม้ แล้วบันทึกภาพเป็นที่ระลึก">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sriracha&family=Itim&family=Mali:wght@700&family=Charm:wght@700&family=Chonburi&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#d62839; --red-d:#a11d2b; --green:#1f7a3a; --green-d:#145429;
+  --gold:#f4c542; --cream:#fff8ec; --ink:#2b1d14; --panel:rgba(255,255,255,.95);
+  --r:2vmin;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d2a1c;color:var(--ink);
+  font-family:'Mitr','Prompt','Noto Sans Thai','Leelawadee UI',Tahoma,sans-serif;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#app{height:100vh;display:grid;grid-template-rows:auto 1fr;
+  background:radial-gradient(120% 90% at 50% 0%,#1d5a3a 0%,#0d2a1c 60%,#071a10 100%)}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:center;gap:1.4vmin;padding:1.2vmin 2vmin;color:#fff}
+.logo{display:flex;align-items:baseline;gap:1.2vmin;flex:1;min-width:0}
+.logo h1{margin:0;font-family:'Sriracha','Mitr',cursive;font-size:clamp(22px,4.4vmin,60px);line-height:1;
+  color:#fff;text-shadow:0 .4vmin 0 var(--red-d),0 0 2vmin rgba(255,215,90,.55);white-space:nowrap}
+.logo h1 b{color:var(--gold)}
+.logo span{font-size:clamp(14px,2.4vmin,30px);color:#ffe7a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{display:flex;align-items:center;gap:.8vmin;padding:1.1vmin 2vmin;border-radius:999px;min-height:44px;
+  background:rgba(255,255,255,.14);color:#fff;font-size:clamp(14px,2.1vmin,26px);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);transition:transform .12s,background .2s}
+.hbtn:active{transform:scale(.94)}
+.hbtn:disabled{opacity:.35}
+.hbtn.primary{background:linear-gradient(180deg,#ff4b5c,var(--red));box-shadow:0 .5vmin 0 var(--red-d),0 0 3vmin rgba(255,75,92,.5);
+  font-weight:600;padding:1.3vmin 3vmin;font-size:clamp(16px,2.6vmin,32px)}
+.hbtn.icon{padding:1.1vmin 1.5vmin}
+
+/* ---------- main layout ---------- */
+main{display:grid;grid-template-columns:minmax(190px,19vw) 1fr minmax(300px,33vw);gap:1.6vmin;padding:0 1.6vmin 1.6vmin;min-height:0}
+.panel{background:var(--panel);border-radius:var(--r);padding:1.6vmin;display:flex;flex-direction:column;gap:1.3vmin;min-height:0;min-width:0;
+  box-shadow:0 1vmin 3vmin rgba(0,0,0,.35)}
+.panel h2{margin:0;font-size:clamp(15px,2.4vmin,30px);display:flex;align-items:center;gap:1vmin;color:var(--green-d)}
+.panel h2 .n{display:inline-grid;place-items:center;width:3.6vmin;height:3.6vmin;min-width:22px;min-height:22px;border-radius:50%;
+  background:var(--red);color:#fff;font-size:.8em}
+.panel h3{margin:.6vmin 0 .2vmin;font-size:clamp(13px,1.9vmin,24px);color:#6b4f3a;font-weight:500}
+.scroll{overflow-y:auto;min-height:0;flex:1;padding-right:.4vmin;scrollbar-width:thin;touch-action:pan-y}
+
+.trees{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2vmin}
+.tree-opt{border-radius:1.6vmin;background:#f2ede4;padding:.6vmin .6vmin .2vmin;display:flex;flex-direction:column;align-items:center;
+  box-shadow:inset 0 0 0 .35vmin transparent;transition:transform .12s, box-shadow .15s}
+.tree-opt svg{width:100%;height:12vh;display:block}
+.tree-opt.on{box-shadow:inset 0 0 0 .5vmin var(--red);background:#fff3e6}
+.tree-opt:active{transform:scale(.95)}
+.tree-opt small{font-size:clamp(11px,1.5vmin,18px);color:#5a4030;line-height:1.5}
+
+.bgs{display:grid;grid-template-columns:repeat(4,1fr);gap:1vmin}
+.bg-opt{aspect-ratio:1;border-radius:1.4vmin;box-shadow:inset 0 0 0 .35vmin rgba(0,0,0,.08)}
+.bg-opt.on{box-shadow:inset 0 0 0 .5vmin var(--red),inset 0 0 0 .9vmin #fff}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:1vmin}
+.tg{padding:1.2vmin .8vmin;border-radius:1.4vmin;background:#efe7da;font-size:clamp(12px,1.8vmin,22px);text-align:center;min-height:44px}
+.tg.on{background:#ffe08a;box-shadow:inset 0 0 0 .3vmin #e0a800}
+
+/* ---------- stage ---------- */
+#stageWrap{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+#stage{display:block;border-radius:var(--r);box-shadow:0 1.5vmin 4vmin rgba(0,0,0,.5),0 0 0 .6vmin rgba(255,255,255,.12);touch-action:none;background:#123}
+#stage .it{cursor:grab}
+#stage.drawing{cursor:crosshair}
+#stage .glow{opacity:.55}
+#stage.lit .glow{animation:tw 1.4s ease-in-out infinite alternate}
+#stage:not(.lit) .glow{display:none}
+#stage:not(.lit) .bulbcore{filter:brightness(.55) saturate(.6)}
+@keyframes tw{0%{opacity:.15}100%{opacity:.85}}
+#selRing{pointer-events:none}
+#selRing circle{animation:dash 6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-200}}
+
+#hint{position:absolute;top:1.4vmin;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;
+  padding:1vmin 2.4vmin;border-radius:999px;font-size:clamp(13px,2vmin,24px);pointer-events:none;white-space:nowrap;
+  transition:opacity .4s}
+#hint.hide{opacity:0}
+#toolbar{position:absolute;bottom:1.6vmin;left:50%;transform:translate(-50%,150%);opacity:0;display:flex;gap:1vmin;
+  background:rgba(30,20,14,.88);padding:1vmin;border-radius:999px;transition:transform .2s,opacity .2s;pointer-events:none;max-width:98%}
+#toolbar.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#toolbar button{width:7vmin;height:7vmin;min-width:44px;min-height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;
+  font-size:clamp(18px,3vmin,38px);display:grid;place-items:center;flex:none}
+#toolbar button[hidden]{display:none}
+#toolbar button:active{transform:scale(.9)}
+#toolbar button.del{background:var(--red)}
+#toolbar button.ok{background:var(--green)}
+#toolbar button.edit{background:#e0a800}
+#trash{position:absolute;right:1.6vmin;top:1.6vmin;width:12vmin;height:12vmin;min-width:70px;min-height:70px;border-radius:50%;
+  background:rgba(214,40,57,.85);color:#fff;display:grid;place-items:center;font-size:5vmin;opacity:0;transform:scale(.6);
+  transition:.15s;pointer-events:none;box-shadow:0 0 0 .6vmin rgba(255,255,255,.4)}
+#trash.show{opacity:1;transform:scale(1)}
+#trash.hot{transform:scale(1.25);background:#ff1f3a}
+
+/* ---------- right panel ---------- */
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:.8vmin}
+.tabs2{display:grid;grid-template-columns:1fr 1fr;gap:.8vmin}
+.tab{padding:.9vmin .2vmin;border-radius:1.4vmin;background:#efe7da;font-size:clamp(11px,1.6vmin,20px);display:flex;flex-direction:column;align-items:center;gap:.2vmin;min-height:44px}
+.tab .e{font-size:clamp(18px,3.2vmin,40px);line-height:1.1}
+.tab.on{background:var(--green);color:#fff;box-shadow:0 .4vmin 0 var(--green-d)}
+.tab.big{flex-direction:row;justify-content:center;gap:1vmin;padding:1.2vmin;font-size:clamp(13px,2vmin,25px);font-weight:500;
+  background:linear-gradient(180deg,#fff1c2,#ffe08a);box-shadow:0 .4vmin 0 #d9b04a}
+.tab.big .e{font-size:clamp(18px,3vmin,36px)}
+.tab.big.on{background:linear-gradient(180deg,#ff6b7a,var(--red));color:#fff;box-shadow:0 .4vmin 0 var(--red-d)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(66px,9.4vmin),1fr));gap:1.1vmin}
+.item{aspect-ratio:1;border-radius:1.6vmin;background:radial-gradient(circle at 50% 40%,#fff,#f0e8dc);
+  box-shadow:0 .4vmin 0 #e0d4c2;display:grid;place-items:center;touch-action:none;transition:transform .1s}
+.item svg{width:84%;height:84%;pointer-events:none}
+.item:active{transform:scale(.92)}
+.item.dark{background:radial-gradient(circle at 50% 40%,#3b4d6b,#1e2b42);box-shadow:0 .4vmin 0 #111a2a}
+.tool{display:flex;align-items:center;justify-content:center;gap:1vmin;padding:1.6vmin;border-radius:1.6vmin;width:100%;
+  background:linear-gradient(180deg,#ffe58a,#f4c542);font-size:clamp(15px,2.3vmin,28px);font-weight:600;box-shadow:0 .5vmin 0 #c99a12}
+.magic{display:flex;align-items:center;justify-content:center;gap:1vmin;padding:1.6vmin 1vmin;border-radius:1.8vmin;color:#fff;font-weight:600;
+  font-size:clamp(16px,2.7vmin,34px);background:linear-gradient(135deg,#ff4b5c,#d62839 45%,#f4a300);box-shadow:0 .6vmin 0 var(--red-d),0 0 3vmin rgba(255,120,80,.45);
+  animation:pulse 1.6s infinite}
+.magic small{display:block;font-weight:400;font-size:.55em;opacity:.9}
+.magic:active{transform:scale(.96)}
+.fill{width:100%;margin-bottom:1.1vmin;padding:1.3vmin;border-radius:1.4vmin;background:#e3f4e8;color:var(--green-d);font-size:clamp(14px,2.1vmin,26px);font-weight:500;box-shadow:inset 0 0 0 .3vmin #9fd4b0}
+.fill:active{transform:scale(.97)}
+.tool.on{background:linear-gradient(180deg,#ff6b7a,var(--red));color:#fff;box-shadow:0 .5vmin 0 var(--red-d);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{filter:brightness(1.15)}}
+.pals{display:grid;grid-template-columns:repeat(4,1fr);gap:1vmin}
+.pal{height:6vmin;min-height:44px;border-radius:1.2vmin;display:flex;align-items:center;justify-content:center;gap:.5vmin;background:#2a2a3a}
+.pal i{width:1.6vmin;height:2.2vmin;min-width:9px;min-height:12px;border-radius:50% 50% 45% 45%;display:block}
+.pal.on{box-shadow:0 0 0 .45vmin var(--red)}
+.note{font-size:clamp(12px,1.7vmin,20px);color:#7a6150;margin:0 0 .6vmin;line-height:1.45}
+
+/* text tab */
+textarea{width:100%;font:inherit;font-size:clamp(18px,2.8vmin,34px);padding:1.2vmin 1.6vmin;border-radius:1.4vmin;border:.3vmin solid #e0d4c2;
+  background:#fff;color:var(--ink);resize:none;user-select:text;-webkit-user-select:text;touch-action:manipulation;line-height:1.35}
+textarea:focus{border-color:var(--red);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:.8vmin}
+.chip{padding:.9vmin 1.6vmin;border-radius:999px;background:#f2ede4;font-size:clamp(13px,1.8vmin,22px);min-height:44px;box-shadow:inset 0 0 0 .25vmin #e0d4c2}
+.chip:active{transform:scale(.95)}
+.fonts{display:grid;grid-template-columns:repeat(3,1fr);gap:.8vmin}
+.fontb{padding:1vmin .4vmin;border-radius:1.2vmin;background:#f2ede4;font-size:clamp(16px,2.5vmin,30px);min-height:44px;line-height:1.2}
+.fontb small{display:block;font-family:Mitr,sans-serif;font-size:clamp(10px,1.3vmin,15px);color:#8a7060}
+.fontb.on,.styleb.on{box-shadow:inset 0 0 0 .45vmin var(--red);background:#fff3e6}
+.colors{display:grid;grid-template-columns:repeat(8,1fr);gap:.8vmin}
+.sw{aspect-ratio:1;border-radius:50%;min-width:30px;box-shadow:inset 0 0 0 .3vmin rgba(0,0,0,.15)}
+.sw.on{box-shadow:0 0 0 .35vmin #fff,0 0 0 .7vmin var(--red)}
+.styles{display:grid;grid-template-columns:repeat(4,1fr);gap:.8vmin}
+.styleb{padding:.6vmin;border-radius:1.2vmin;background:#f2ede4;min-height:44px;display:flex;flex-direction:column;align-items:center}
+.styleb svg{width:100%;height:5vmin;min-height:28px}
+.styleb small{font-size:clamp(10px,1.4vmin,16px);color:#6b4f3a}
+.editing{display:none;align-items:center;justify-content:space-between;gap:1vmin;background:#fff1c2;border-radius:1.2vmin;padding:.8vmin 1.2vmin;
+  font-size:clamp(12px,1.7vmin,20px);color:#6b4a00}
+.editing.show{display:flex}
+.editing button{background:var(--green);color:#fff;border-radius:999px;padding:.6vmin 1.6vmin;min-height:36px}
+.addbtn{width:100%;padding:1.6vmin;border-radius:1.6vmin;color:#fff;font-weight:600;font-size:clamp(16px,2.6vmin,32px);
+  background:linear-gradient(180deg,#ff4b5c,var(--red));box-shadow:0 .5vmin 0 var(--red-d)}
+.addbtn:active{transform:scale(.97)}
+.sticky{position:sticky;bottom:0;padding-top:1vmin;background:linear-gradient(transparent,var(--panel) 30%)}
+
+/* avatar tab */
+.avtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.2vmin;align-items:center;background:radial-gradient(circle at 50% 40%,#2a5a8c,#10284a);border-radius:1.6vmin;padding:1vmin}
+#avPrev{width:100%;height:24vh;min-height:150px;display:block}
+.avside{display:flex;flex-direction:column;gap:1vmin}
+.avside button{padding:1.1vmin 1.6vmin;border-radius:1.2vmin;background:rgba(255,255,255,.16);color:#fff;font-size:clamp(13px,1.9vmin,22px);min-height:44px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(58px,8vmin),1fr));gap:.8vmin}
+.opt{border-radius:1.2vmin;background:#f2ede4;padding:.3vmin .3vmin .4vmin;display:flex;flex-direction:column;align-items:center;min-height:44px}
+.opt svg{width:100%;aspect-ratio:1;display:block}
+.opt small{font-size:clamp(10px,1.35vmin,15px);color:#6b4f3a;line-height:1.3}
+.opt.on{box-shadow:inset 0 0 0 .45vmin var(--red);background:#fff3e6}
+.opt:active{transform:scale(.95)}
+
+#ghost{position:fixed;left:0;top:0;pointer-events:none;z-index:50;transform:translate(-9999px,0);filter:drop-shadow(0 1vmin 1vmin rgba(0,0,0,.45))}
+#ghost svg{width:100%;height:100%;overflow:visible}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+
+/* ---------- overlays ---------- */
+.overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(5,15,10,.78);backdrop-filter:blur(4px)}
+.overlay.show{display:flex}
+.card{background:var(--cream);border-radius:3vmin;padding:3vmin;max-width:92vw;max-height:94vh;display:flex;flex-direction:column;align-items:center;gap:2vmin;
+  box-shadow:0 2vmin 6vmin rgba(0,0,0,.5);text-align:center}
+.card h2{margin:0;font-size:clamp(22px,4vmin,50px);color:var(--red)}
+.card p{margin:0;font-size:clamp(14px,2.2vmin,28px);color:#5a4030}
+.row{display:flex;gap:1.6vmin;flex-wrap:wrap;justify-content:center}
+.btn{padding:1.6vmin 3.4vmin;border-radius:999px;font-size:clamp(15px,2.5vmin,30px);background:#e9dfcf;font-weight:500;min-height:44px}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 .5vmin 0 var(--red-d)}
+.btn.green{background:var(--green);color:#fff;box-shadow:0 .5vmin 0 var(--green-d)}
+.btn:active{transform:scale(.95)}
+.btn[hidden]{display:none}
+#resultImg{max-height:84vh;max-width:46vw;border-radius:1.6vmin;box-shadow:0 1vmin 3vmin rgba(0,0,0,.3)}
+.card.res{flex-direction:row;align-items:center;gap:4vmin;padding:3vmin 4vmin}
+.resSide{display:flex;flex-direction:column;align-items:center;gap:2vmin;width:min(46vmin,40vw)}
+.qrbox{width:100%;aspect-ratio:1;background:#fff;border-radius:2vmin;padding:2vmin;display:grid;place-items:center;
+  box-shadow:0 0 0 .6vmin var(--gold),0 1vmin 3vmin rgba(0,0,0,.2)}
+.qrbox svg{width:100%;height:100%;display:block}
+.qrwait{font-size:clamp(14px,2.4vmin,30px);color:#8a7060;text-align:center;line-height:1.5}
+.card p.qrnote{font-size:clamp(14px,2.3vmin,30px);line-height:1.45;color:var(--ink)}
+.resSide .btn.red{width:100%}
+
+#attract{background:radial-gradient(circle at 50% 40%,#1f6b44,#0a2416 70%);cursor:pointer;flex-direction:column;gap:3vmin;color:#fff;text-align:center}
+#attract h1{font-family:'Sriracha','Mitr',cursive;font-size:clamp(40px,11vmin,150px);margin:0;line-height:1;
+  text-shadow:0 1vmin 0 var(--red-d),0 0 5vmin rgba(255,215,90,.6)}
+#attract h1 b{color:var(--gold)}
+#attract .sub{font-size:clamp(18px,4vmin,54px);color:#ffe7a8}
+#attract .big{display:flex;align-items:flex-end;gap:2vmin;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 0 4vmin rgba(255,220,100,.5))}
+#attract .big svg{height:26vmin;width:auto}
+@keyframes bob{50%{transform:translateY(-2vmin)}}
+#attract .steps{display:flex;gap:2.4vmin;flex-wrap:wrap;justify-content:center;max-width:94vw}
+#attract .steps div{background:rgba(255,255,255,.12);padding:1.8vmin 2.6vmin;border-radius:2vmin;font-size:clamp(14px,2.6vmin,34px)}
+#attract .steps b{color:var(--gold);margin-right:1vmin}
+#attract .tap{font-size:clamp(18px,3.6vmin,46px);background:var(--red);padding:2vmin 5vmin;border-radius:999px;
+  box-shadow:0 .8vmin 0 var(--red-d);animation:pulse2 1.4s infinite}
+@keyframes pulse2{50%{transform:scale(1.06)}}
+
+#gallery .card{width:min(1400px,92vw)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(120px,16vmin),1fr));gap:1.6vmin;overflow-y:auto;max-height:64vh;width:100%;touch-action:pan-y;padding:.5vmin}
+.gal img{width:100%;border-radius:1.2vmin;box-shadow:0 .5vmin 1.5vmin rgba(0,0,0,.25);display:block}
+.gal .empty{grid-column:1/-1;padding:6vmin;color:#8a7060;font-size:2.4vmin}
+#idleCount{font-size:clamp(50px,14vmin,180px);color:var(--red);font-weight:600;line-height:1}
+
+#toast{position:fixed;left:50%;bottom:4vmin;transform:translate(-50%,200%);background:rgba(20,12,8,.9);color:#fff;padding:1.4vmin 3vmin;
+  border-radius:999px;font-size:clamp(14px,2.2vmin,26px);z-index:200;transition:transform .25s;max-width:90vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+
+@media (orientation:portrait){
+  main{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}
+  #left{flex-direction:row;overflow-x:auto;align-items:flex-start}
+  #left .scroll{display:flex;gap:2vmin;overflow:visible}
+  .trees{grid-template-columns:repeat(6,13vmin)}
+  #right{max-height:40vh}
+  .logo span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo"><h1>OH My Tree<b>!</b></h1><span>ต้นนี้ต้องจึ้ง ✨ แต่งต้นไม้ · พิมพ์ข้อความ · สร้างตัวคุณมาถ่ายรูป</span></div>
+    <button class="hbtn" id="undoBtn" disabled>↶ ย้อนกลับ</button>
+    <button class="hbtn" id="clearBtn">🧹 ล้าง</button>
+    <button class="hbtn icon" id="galBtn" title="แกลเลอรี" aria-label="แกลเลอรี">🖼️</button>
+    <button class="hbtn icon" id="soundBtn" title="เสียง" aria-label="เปิดปิดเสียง">🔊</button>
+    <button class="hbtn icon" id="fsBtn" title="เต็มจอ" aria-label="เต็มจอ">⛶</button>
+    <button class="hbtn primary" id="saveBtn">📸 ถ่ายรูป / บันทึกภาพ</button>
+  </header>
+  <main>
+    <section class="panel" id="left">
+      <h2><span class="n">1</span>เลือกต้นคริสต์มาส</h2>
+      <div class="scroll">
+        <div class="trees" id="trees"></div>
+        <h3>พื้นหลัง</h3>
+        <div class="bgs" id="bgs"></div>
+        <h3>เอฟเฟกต์</h3>
+        <div class="toggles">
+          <button class="tg on" id="litBtn">💡 ไฟกะพริบ</button>
+          <button class="tg on" id="snowBtn">❄️ หิมะตก</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="stageWrap">
+      <svg id="stage" class="lit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+        <defs id="defs"></defs>
+        <g id="bgLayer"></g>
+        <g id="treeLayer"></g>
+        <g id="itemLayer"></g>
+        <g id="drawLayer"></g>
+        <g id="selRing"></g>
+      </svg>
+      <div id="hint">แตะของตกแต่ง แล้วระบบจะวางบนต้นให้เอง 👉</div>
+      <div id="trash">🗑️</div>
+      <div id="toolbar">
+        <button data-a="edit" class="edit" title="แก้ไข" aria-label="แก้ไข">✏️</button>
+        <button data-a="smaller" title="เล็กลง" aria-label="เล็กลง">➖</button>
+        <button data-a="bigger" title="ใหญ่ขึ้น" aria-label="ใหญ่ขึ้น">➕</button>
+        <button data-a="rotl" title="หมุนซ้าย" aria-label="หมุนซ้าย">⟲</button>
+        <button data-a="rotr" title="หมุนขวา" aria-label="หมุนขวา">⟳</button>
+        <button data-a="flip" title="กลับด้าน" aria-label="กลับด้าน">⇋</button>
+        <button data-a="dup" title="ทำซ้ำ" aria-label="ทำซ้ำ">⧉</button>
+        <button data-a="front" title="ไว้ด้านหน้า" aria-label="ไว้ด้านหน้า">⬆</button>
+        <button data-a="del" class="del" title="ลบ" aria-label="ลบ">🗑</button>
+        <button data-a="ok" class="ok" title="เสร็จ" aria-label="เสร็จ">✓</button>
+      </div>
+    </section>
+
+    <section class="panel" id="right">
+      <h2><span class="n">2</span>ตกแต่งให้จึ้ง</h2>
+      <button class="magic" id="autoBtn"><span>✨ ตกแต่งอัตโนมัติ<small>กดครั้งเดียวจัดเต็มทั้งต้น · กดอีกได้แบบใหม่</small></span></button>
+      <div class="tabs" id="tabs"></div>
+      <div class="tabs2" id="tabs2"></div>
+      <div class="scroll" id="tabBody"></div>
+    </section>
+  </main>
+</div>
+
+<div id="ghost"></div>
+<canvas id="snow"></canvas>
+
+<div class="overlay show" id="attract">
+  <div class="big" id="attractArt"></div>
+  <h1>OH My Tree<b>!</b></h1>
+  <div class="sub">ต้นนี้ต้องจึ้ง ✨</div>
+  <div class="steps">
+    <div><b>1</b>เลือกต้นไม้ & แตะของตกแต่ง</div>
+    <div><b>2</b>✏️ พิมพ์ข้อความของคุณ</div>
+    <div><b>3</b>🧑 สร้างตัวคุณ แล้ว 📸 ถ่ายรูป</div>
+  </div>
+  <div class="tap">👆 แตะหน้าจอเพื่อเริ่ม</div>
+</div>
+
+<div class="overlay" id="result">
+  <div class="card res">
+    <img id="resultImg" alt="ผลงานต้นคริสต์มาส">
+    <div class="resSide">
+      <h2>ต้นนี้จึ้งมาก! 🎉</h2>
+      <div class="qrbox" id="qrBox"><div class="qrwait">⏳ กำลังสร้าง QR Code…</div></div>
+      <p class="qrnote" id="qrNote">📱 สแกนด้วยกล้องมือถือเพื่อเก็บภาพ</p>
+      <div class="row">
+        <button class="btn green" id="dlBtn">⬇️ ดาวน์โหลด</button>
+        <button class="btn" id="backBtn">✏️ ตกแต่งต่อ</button>
+      </div>
+      <button class="btn red" id="newBtn">🎄 เสร็จแล้ว · เริ่มใหม่ให้คนถัดไป</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="confirm">
+  <div class="card">
+    <h2 id="cfTitle">ล้างของตกแต่งทั้งหมด?</h2>
+    <p id="cfText">ของที่วางไว้บนต้นไม้จะหายไปทั้งหมด</p>
+    <div class="row">
+      <button class="btn" id="cfNo">ยกเลิก</button>
+      <button class="btn red" id="cfYes">ใช่ ล้างเลย</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="gallery">
+  <div class="card">
+    <h2>🖼️ แกลเลอรีต้นไม้จึ้ง ๆ</h2>
+    <div class="gal" id="galGrid"></div>
+    <div class="row">
+      <button class="btn" id="galClose">ปิด</button>
+      <button class="btn" id="galClear" style="font-size:clamp(12px,1.8vmin,20px)">ลบแกลเลอรีในเครื่องนี้</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="idle">
+  <div class="card">
+    <h2>ยังตกแต่งอยู่หรือเปล่า? 🎅</h2>
+    <div id="idleCount">20</div>
+    <p>แตะที่ใดก็ได้เพื่อตกแต่งต่อ ไม่อย่างนั้นจะเริ่มใหม่ให้คนถัดไป</p>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+'use strict';
+{
+/* =========================================================
+   ตั้งค่า (ปรับได้)
+   ========================================================= */
+const CONFIG = {
+  idleSeconds: 120,      // ไม่มีการแตะกี่วินาทีจึงถามว่ายังอยู่ไหม (0 = ปิด)
+  idleCountdown: 20,     // นับถอยหลังก่อนเริ่มใหม่
+  galleryMax: 40,        // เก็บภาพในแกลเลอรีของเครื่องสูงสุดกี่ภาพ
+  exportScale: 2,        // ขนาดภาพที่บันทึก (2 = 1600x2160 px)
+  // QR Code: ใส่ค่าจาก Cloudinary (ดูวิธีตั้งค่าใน README.md) — เว้นว่างไว้ = ไม่ใช้ Cloudinary
+  cloudinary: {
+    cloudName: '',       // เช่น 'my-cloud'  (Dashboard > Cloud name)
+    uploadPreset: '',    // ชื่อ Upload preset แบบ Unsigned เช่น 'ohmytree'
+    folder: 'ohmytree'   // โฟลเดอร์ที่เก็บรูปใน Cloudinary
+  }
+};
+
+const NS = 'http://www.w3.org/2000/svg';
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), defs = $('#defs');
+const W = 800, H = 1000, CX = 400, TOP_Y = 165, BASE_Y = 830, BASE_HW = 300;
+
+/* ---------- helpers ---------- */
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function starPath(R, r, n = 5) {
+  let d = '';
+  for (let i = 0; i < n * 2; i++) {
+    const rad = i % 2 ? r : R, a = Math.PI * i / n - Math.PI / 2;
+    d += (i ? 'L' : 'M') + (rad * Math.cos(a)).toFixed(1) + ',' + (rad * Math.sin(a)).toFixed(1);
+  }
+  return d + 'Z';
+}
+function seeded(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16), ch = [n >> 16, n >> 8 & 255, n & 255];
+  const m = v => Math.max(0, Math.min(255, Math.round(f < 1 ? v * f : v + (255 - v) * (f - 1))));
+  return '#' + ch.map(v => m(v).toString(16).padStart(2, '0')).join('');
+}
+function isLight(hex) { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * .299 + (n >> 8 & 255) * .587 + (n & 255) * .114) > 175; }
+
+/* ---------- gradients (shared) ---------- */
+const BALL_COLORS = {
+  red:['#ff8a8a','#e0233a','#7d0d1a'], gold:['#fff3b0','#f0b821','#8a5c00'], blue:['#a9d8ff','#2d7be0','#0b2e6b'],
+  silver:['#ffffff','#c9d1dc','#6c7787'], green:['#a8f0b8','#22a04a','#0b4a20'], pink:['#ffd0e6','#ff5ca8','#9c1257'],
+  purple:['#e2c8ff','#8d4be0','#3c1675'], white:['#ffffff','#f4f1ec','#b9b0a3'], teal:['#b8fff4','#16b5a5','#05524a']
+};
+let defsHTML = `
+<filter id="fShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-opacity=".35"/></filter>
+<filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+<linearGradient id="lg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4a8"/><stop offset=".45" stop-color="#f6c531"/><stop offset="1" stop-color="#b37a06"/></linearGradient>
+<linearGradient id="lg-goldv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4a8"/><stop offset=".5" stop-color="#f6c531"/><stop offset="1" stop-color="#b37a06"/></linearGradient>
+<linearGradient id="lg-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#cfd6e0"/><stop offset="1" stop-color="#7f8a9a"/></linearGradient>
+<linearGradient id="lg-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8b8b"/><stop offset=".5" stop-color="#e3263c"/><stop offset="1" stop-color="#8a0f1f"/></linearGradient>
+<linearGradient id="lg-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0ef"/><stop offset=".5" stop-color="#ff74b6"/><stop offset="1" stop-color="#b3206a"/></linearGradient>
+<linearGradient id="lg-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbe8ff"/><stop offset=".5" stop-color="#4d97f0"/><stop offset="1" stop-color="#16407e"/></linearGradient>
+<radialGradient id="gl-star"><stop offset="0" stop-color="#fff6c0" stop-opacity=".95"/><stop offset=".4" stop-color="#ffd84a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></radialGradient>
+<clipPath id="cpBall"><circle r="26"/></clipPath>`;
+for (const [k, [l, m, d]] of Object.entries(BALL_COLORS)) {
+  defsHTML += `<radialGradient id="rb-${k}" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="${l}"/><stop offset=".5" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></radialGradient>`;
+}
+const glowIds = new Set();
+function glowId(c) {
+  const id = 'gl-' + c.replace('#', '');
+  if (!glowIds.has(id)) {
+    glowIds.add(id);
+    defs.insertAdjacentHTML('beforeend', `<radialGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset=".35" stop-color="${c}" stop-opacity=".55"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`);
+  }
+  return id;
+}
+
+/* ---------- trees ---------- */
+const TREES = [
+  { k:'classic', name:'คลาสสิก', a:'#3fb565', b:'#14592c', edge:'#0f4a24', trunk:'#7a4a24', pot:'#d62839', rim:'#a11d2b' },
+  { k:'snowy',   name:'หิมะโปรย', a:'#3aa860', b:'#0f4f2a', edge:'#0c3f20', trunk:'#6b4020', pot:'#2d6fd6', rim:'#1c4ea3', snow:true },
+  { k:'pink',    name:'ชมพูหวาน', a:'#ffc2dc', b:'#f06aa4', edge:'#d1508a', trunk:'#c98a6a', pot:'#ffffff', rim:'#f2c4d8' },
+  { k:'gold',    name:'ทองหรู',   a:'#ffe58a', b:'#c98d0b', edge:'#a8730a', trunk:'#6b4a24', pot:'#1d1d1d', rim:'#d4a017' },
+  { k:'frost',   name:'ขาวน้ำแข็ง', a:'#ffffff', b:'#a9cfe6', edge:'#86b4d0', trunk:'#9a8a7a', pot:'#c9d6e3', rim:'#8fa3b8', snow:true },
+  { k:'midnight',name:'ฟ้าราตรี', a:'#4f7ad6', b:'#162b66', edge:'#0f1f4d', trunk:'#5a3a20', pot:'#f4c542', rim:'#b8860b' }
+];
+const TIERS = [[TOP_Y, 380, 0, 140], [290, 520, 55, 200], [420, 680, 85, 255], [560, BASE_Y, 115, BASE_HW]];
+function tierPath(y0, y1, w0, w1, scal = 18, n) {
+  n = n || Math.max(3, Math.round(w1 / 45));
+  let d = w0 ? `M${CX - w0},${y0}` : `M${CX},${y0}`;
+  d += ` L${CX - w1},${y1}`;
+  const step = (2 * w1) / n;
+  for (let i = 0; i < n; i++) {
+    const x0 = CX - w1 + i * step, x1 = x0 + step;
+    d += ` Q${(x0 + x1) / 2},${y1 + scal} ${x1},${y1}`;
+  }
+  d += w0 ? ` L${CX + w0},${y0} Z` : ` Z`;
+  return d;
+}
+function treeMarkup(t) {
+  let s = `<linearGradient id="tg-${t.k}" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="${t.a}"/><stop offset="1" stop-color="${t.b}"/></linearGradient>`;
+  s += `<g id="tree-${t.k}">`;
+  s += `<ellipse cx="${CX}" cy="962" rx="190" ry="18" fill="#000" opacity=".22"/>`;
+  s += `<rect x="${CX - 32}" y="${BASE_Y - 20}" width="64" height="70" rx="6" fill="${t.trunk}"/>`;
+  s += `<path d="M${CX - 115},868 L${CX + 115},868 L${CX + 92},962 Q${CX},972 ${CX - 92},962 Z" fill="${t.pot}"/>`;
+  s += `<path d="M${CX - 115},868 L${CX - 103},918 L${CX + 103},918 L${CX + 115},868Z" fill="#000" opacity=".08"/>`;
+  s += `<rect x="${CX - 128}" y="850" width="256" height="30" rx="8" fill="${t.rim}"/>`;
+  s += `<rect x="${CX - 120}" y="854" width="240" height="7" rx="3" fill="#fff" opacity=".25"/>`;
+  for (let i = TIERS.length - 1; i >= 0; i--) {
+    const [y0, y1, w0, w1] = TIERS[i];
+    s += `<path d="${tierPath(y0, y1, w0, w1)}" fill="url(#tg-${t.k})" stroke="${t.edge}" stroke-width="3" stroke-linejoin="round"/>`;
+    s += `<path d="${tierPath(y0 + (y1 - y0) * .55, y1 - 6, w0 + (w1 - w0) * .55, w1 - 12, 12)}" fill="#000" opacity=".07"/>`;
+    if (t.snow) {
+      const n = Math.max(3, Math.round(w1 / 45)), step = 2 * w1 / n;
+      let d = `M${CX - w1 + 4},${y1 - 2}`;
+      for (let j = 0; j < n; j++) { const x0 = CX - w1 + j * step, x1 = x0 + step; d += ` Q${(x0 + x1) / 2},${y1 + 18} ${x1 - (j === n - 1 ? 4 : 0)},${y1 - 2}`; }
+      for (let j = n - 1; j >= 0; j--) { const x0 = CX - w1 + j * step, x1 = x0 + step; d += ` Q${(x0 + x1) / 2},${y1 + 2} ${x0 + (j === 0 ? 8 : 0)},${y1 - 12}`; }
+      s += `<path d="${d}Z" fill="#fff" opacity=".95"/>`;
+    }
+  }
+  if (t.snow) s += `<path d="M${CX},${TOP_Y} L${CX - 26},${TOP_Y + 55} Q${CX},${TOP_Y + 66} ${CX + 26},${TOP_Y + 55}Z" fill="#fff"/>`;
+  s += `</g>`;
+  return s;
+}
+
+/* ---------- backgrounds ---------- */
+const BGS = [
+  { k:'night', name:'คืนหิมะ', sw:'linear-gradient(#0b1a3a,#2a4f8a)' },
+  { k:'warm',  name:'ห้องอุ่น', sw:'linear-gradient(#8a2130,#5a2e18)' },
+  { k:'pastel',name:'พาสเทล', sw:'linear-gradient(#ffe1ec,#dcd0ff)' },
+  { k:'cream', name:'ทองครีม', sw:'linear-gradient(#fff6e0,#e9c98a)' }
+];
+function bgMarkup(k) {
+  const r = seeded(7);
+  let s = '';
+  if (k === 'night') {
+    s += `<linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081530"/><stop offset=".7" stop-color="#1f3f78"/><stop offset="1" stop-color="#3a64a8"/></linearGradient>`;
+    s += `<rect width="${W}" height="${H}" fill="url(#bgg)"/>`;
+    for (let i = 0; i < 70; i++) s += `<circle cx="${(r() * W).toFixed(0)}" cy="${(r() * 700).toFixed(0)}" r="${(r() * 1.8 + .5).toFixed(1)}" fill="#fff" opacity="${(r() * .6 + .3).toFixed(2)}"/>`;
+    s += `<circle cx="660" cy="110" r="46" fill="#fff8d8"/><circle cx="680" cy="98" r="44" fill="#0d1d3d" opacity=".9"/>`;
+    s += `<path d="M0,880 Q200,840 400,872 T800,860 L800,1000 L0,1000Z" fill="#eef6ff"/><path d="M0,920 Q260,890 520,915 T800,905 L800,1000 L0,1000Z" fill="#dbeafa"/>`;
+  } else if (k === 'warm') {
+    s += `<linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c2635"/><stop offset="1" stop-color="#6e1622"/></linearGradient>`;
+    s += `<rect width="${W}" height="${H}" fill="url(#bgg)"/>`;
+    for (let y = 30; y < 880; y += 70) for (let x = (y / 70 % 2) * 35 + 20; x < W; x += 70) s += `<path d="M${x},${y - 8} L${x + 6},${y} L${x},${y + 8} L${x - 6},${y}Z" fill="#f4c542" opacity=".18"/>`;
+    s += `<path d="M0,40 Q100,90 200,45 T400,45 T600,45 T800,45" fill="none" stroke="#1f6b3a" stroke-width="16" stroke-linecap="round"/>`;
+    for (let x = 100; x < 800; x += 200) s += `<circle cx="${x}" cy="70" r="9" fill="#f4c542"/>`;
+    s += `<rect y="880" width="${W}" height="120" fill="#6b3f22"/>`;
+    for (let x = 0; x < W; x += 110) s += `<rect x="${x}" y="880" width="3" height="120" fill="#4a2a14"/>`;
+    s += `<rect y="876" width="${W}" height="10" fill="#4a2a14"/>`;
+  } else if (k === 'pastel') {
+    s += `<linearGradient id="bgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3ee"/><stop offset="1" stop-color="#dccfff"/></linearGradient>`;
+    s += `<rect width="${W}" height="${H}" fill="url(#bgg)"/>`;
+    for (let i = 0; i < 40; i++) { const x = r() * W, y = r() * 860, c = ['#fff', '#ffb3d1', '#c9b6ff', '#b8f0e0'][i % 4]; s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(r() * 8 + 3).toFixed(1)}" fill="${c}" opacity=".7"/>`; }
+    s += `<path d="M0,885 Q400,860 800,885 L800,1000 L0,1000Z" fill="#fff5fa"/>`;
+  } else {
+    s += `<radialGradient id="bgg" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f1d79c"/></radialGradient>`;
+    s += `<rect width="${W}" height="${H}" fill="url(#bgg)"/>`;
+    for (let i = 0; i < 45; i++) { const x = r() * W, y = r() * 860, z = r() * 7 + 3; s += `<path transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${(z / 10).toFixed(2)})" d="M0,-10 Q1.5,-1.5 10,0 Q1.5,1.5 0,10 Q-1.5,1.5 -10,0 Q-1.5,-1.5 0,-10Z" fill="#d4a017" opacity=".45"/>`; }
+    s += `<rect y="885" width="${W}" height="115" fill="#e5c07c"/><rect y="885" width="${W}" height="6" fill="#c99a4a"/>`;
+  }
+  return s;
+}
+
+/* ---------- decorations catalog ---------- */
+const ball = (c, extra = '') => `<g filter="url(#fShadow)"><path d="M0,-31 q-6,-9 0,-12 q6,3 0,12" fill="none" stroke="#8a6a20" stroke-width="2"/><rect x="-6" y="-32" width="12" height="8" rx="2" fill="url(#lg-gold)"/><circle r="26" fill="url(#rb-${c})"/>${extra}<ellipse cx="-9" cy="-10" rx="7" ry="4.5" fill="#fff" opacity=".6" transform="rotate(-35 -9 -10)"/></g>`;
+const bow = (c, d) => `<g filter="url(#fShadow)"><path d="M-3,3 L-20,36 L-11,31 L-7,40 L4,5Z" fill="${c}" stroke="${d}" stroke-width="2" stroke-linejoin="round"/><path d="M3,3 L20,36 L11,31 L7,40 L-4,5Z" fill="${c}" stroke="${d}" stroke-width="2" stroke-linejoin="round"/><path d="M0,0 C-12,-24 -42,-24 -40,-3 C-38,13 -14,9 0,0Z" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M0,0 C12,-24 42,-24 40,-3 C38,13 14,9 0,0Z" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M-6,-3 C-14,-14 -30,-14 -30,-4" fill="none" stroke="#fff" stroke-width="2.5" opacity=".4" stroke-linecap="round"/><ellipse rx="8" ry="9" fill="${d}"/><ellipse cx="-2" cy="-3" rx="3" ry="3" fill="#fff" opacity=".35"/></g>`;
+const bulb = (c, glow = true) => `<g class="bulb">${glow ? `<circle class="glow" r="22" fill="url(#${glowId(c)})" style="animation-delay:-${(Math.random() * 1.4).toFixed(2)}s"/>` : ''}<rect x="-4" y="-15" width="8" height="7" rx="1.5" fill="#4a5a4a"/><ellipse class="bulbcore" rx="7" ry="10" fill="${c}"/><ellipse cx="-2.3" cy="-3" rx="2.2" ry="3.6" fill="#fff" opacity=".75"/></g>`;
+const star = (fill, stroke) => `<g filter="url(#fShadow)"><path d="${starPath(40, 17)}" fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/><path d="${starPath(22, 9)}" fill="#fff" opacity=".28"/></g>`;
+
+const CATS = [
+  { k:'star', name:'ดาว', e:'⭐' },
+  { k:'ball', name:'ลูกบอล', e:'🔴' },
+  { k:'bow',  name:'โบว์', e:'🎀' },
+  { k:'light',name:'ไฟประดับ', e:'💡' },
+  { k:'more', name:'อื่น ๆ', e:'🎁' }
+];
+const CATS2 = [
+  { k:'text', name:'พิมพ์ข้อความ', e:'✏️' },
+  { k:'me',   name:'สร้างตัวฉัน', e:'🧑‍🎄' }
+];
+const LIGHT_COLORS = ['#ff3b4e', '#ffd23f', '#3ddc84', '#3fa9ff', '#ff6ec7', '#ffffff', '#ff9a3c'];
+const CAT = {};
+function add(k, cat, svg, o = {}) { CAT[k] = { k, cat, svg, s0: o.s0 || 1, pv: o.pv || 46, dark: o.dark }; }
+add('star-gold', 'star', `<circle r="62" fill="url(#gl-star)" class="glow"/>` + star('url(#lg-gold)', '#a87100'), { s0: 1.5, pv: 50 });
+add('star-silver', 'star', star('url(#lg-silver)', '#7f8a9a'), { s0: 1.1 });
+add('star-red', 'star', star('url(#lg-red)', '#7d0d1a'), { s0: 1.1 });
+add('star-pink', 'star', star('url(#lg-pink)', '#a3185f'), { s0: 1.1 });
+add('star-blue', 'star', star('url(#lg-blue)', '#16407e'), { s0: 1.1 });
+add('sparkle', 'star', `<g filter="url(#fShadow)"><path d="M0,-38 Q5,-5 38,0 Q5,5 0,38 Q-5,5 -38,0 Q-5,-5 0,-38Z" fill="url(#lg-gold)" stroke="#b37a06" stroke-width="2"/><path d="M22,-26 Q24,-24 30,-22 Q24,-20 22,-14 Q20,-20 14,-22 Q20,-24 22,-26Z" fill="#fff3b0"/></g>`, { s0: .9 });
+add('star-mini', 'star', `<g filter="url(#fShadow)"><path transform="translate(-14 -6) scale(.45)" d="${starPath(40, 17)}" fill="url(#lg-gold)" stroke="#a87100" stroke-width="3"/><path transform="translate(16 -12) scale(.35)" d="${starPath(40, 17)}" fill="url(#lg-silver)" stroke="#7f8a9a" stroke-width="3"/><path transform="translate(4 16) scale(.4)" d="${starPath(40, 17)}" fill="url(#lg-red)" stroke="#7d0d1a" stroke-width="3"/></g>`);
+add('star-glow', 'star', `<circle r="48" fill="url(#gl-star)" class="glow"/><path d="${starPath(30, 13)}" fill="#fffbe0" stroke="#f4c542" stroke-width="2"/>`, { pv: 50 });
+for (const c of Object.keys(BALL_COLORS)) { if (c !== 'white') add('ball-' + c, 'ball', ball(c), { s0: .9 }); }
+add('ball-candy', 'ball', ball('white', `<g clip-path="url(#cpBall)"><path d="M-30,-14 L30,-24 L30,-14 L-30,-4Z M-30,4 L30,-6 L30,4 L-30,14Z M-30,22 L30,12 L30,22 L-30,32Z" fill="#e0233a"/></g>`), { s0: .9 });
+add('ball-glitter', 'ball', ball('purple', Array.from({ length: 18 }, (_, i) => { const a = i * 2.4, rr = 6 + (i * 7) % 18; return `<circle cx="${(Math.cos(a) * rr).toFixed(1)}" cy="${(Math.sin(a) * rr).toFixed(1)}" r="1.6" fill="#fff" opacity=".8"/>`; }).join('')), { s0: .9 });
+add('ball-snow', 'ball', ball('blue', `<g stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".9"><path d="M0,-14 V14 M-12,-7 L12,7 M-12,7 L12,-7"/></g>`), { s0: .9 });
+add('bow-red', 'bow', bow('#e0233a', '#8a0f1f'), { s0: .9 });
+add('bow-gold', 'bow', bow('#f4c542', '#a87100'), { s0: .9 });
+add('bow-pink', 'bow', bow('#ff74b6', '#b3206a'), { s0: .9 });
+add('bow-blue', 'bow', bow('#4d97f0', '#16407e'), { s0: .9 });
+add('bow-green', 'bow', bow('#2fae5a', '#11522a'), { s0: .9 });
+add('bow-white', 'bow', bow('#ffffff', '#b9b0a3'), { s0: .9 });
+add('bow-purple', 'bow', bow('#9b5de5', '#4b1d87'), { s0: .9 });
+add('bow-velvet', 'bow', bow('#8a0f1f', '#f4c542'), { s0: .9 });
+LIGHT_COLORS.forEach((c, i) => add('bulb-' + i, 'light', bulb(c), { s0: 1, pv: 26, dark: true }));
+add('cane', 'more', `<g filter="url(#fShadow)"><path d="M8,36 L8,-12 A13,13 0 0 0 -18,-12" fill="none" stroke="#b5162a" stroke-width="13" stroke-linecap="round"/><path d="M8,36 L8,-12 A13,13 0 0 0 -18,-12" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M8,36 L8,-12 A13,13 0 0 0 -18,-12" fill="none" stroke="#e0233a" stroke-width="10" stroke-dasharray="6 7"/></g>`);
+add('bell', 'more', `<g filter="url(#fShadow)"><circle cy="24" r="6" fill="#a87100"/><path d="M-22,16 C-22,-4 -16,-24 0,-24 C16,-24 22,-4 22,16 L27,22 L-27,22Z" fill="url(#lg-gold)" stroke="#a87100" stroke-width="2"/><path d="M-10,-16 C-14,-8 -15,2 -15,12" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/><path d="M0,-24 C-10,-38 -22,-30 -12,-24Z M0,-24 C10,-38 22,-30 12,-24Z" fill="#e0233a"/><circle cy="-25" r="4" fill="#8a0f1f"/></g>`);
+add('gift-red', 'more', `<g filter="url(#fShadow)"><rect x="-24" y="-14" width="48" height="38" rx="3" fill="#e0233a"/><rect x="-28" y="-22" width="56" height="12" rx="3" fill="#c21b30"/><rect x="-5" y="-22" width="10" height="46" fill="#f4c542"/><path d="M0,-22 C-6,-38 -24,-34 -14,-22Z M0,-22 C6,-38 24,-34 14,-22Z" fill="#f4c542" stroke="#a87100" stroke-width="1.5"/></g>`);
+add('gift-blue', 'more', `<g filter="url(#fShadow)"><rect x="-24" y="-14" width="48" height="38" rx="3" fill="#2d7be0"/><rect x="-28" y="-22" width="56" height="12" rx="3" fill="#1f5fb8"/><rect x="-5" y="-22" width="10" height="46" fill="#fff"/><rect x="-24" y="2" width="48" height="8" fill="#fff"/><path d="M0,-22 C-6,-38 -24,-34 -14,-22Z M0,-22 C6,-38 24,-34 14,-22Z" fill="#fff" stroke="#9fb5d0" stroke-width="1.5"/></g>`);
+add('snowflake', 'more', `<g stroke-linecap="round"><g stroke="#7fb8e6" stroke-width="8">${[0, 60, 120].map(a => `<path transform="rotate(${a})" d="M0,-32 V32 M-9,-24 L0,-16 L9,-24 M-9,24 L0,16 L9,24"/>`).join('')}</g><g stroke="#fff" stroke-width="4">${[0, 60, 120].map(a => `<path transform="rotate(${a})" d="M0,-32 V32 M-9,-24 L0,-16 L9,-24 M-9,24 L0,16 L9,24"/>`).join('')}</g></g>`);
+add('heart', 'more', `<g filter="url(#fShadow)"><path d="M0,24 C-32,4 -28,-22 -11,-22 C-4,-22 0,-16 0,-11 C0,-16 4,-22 11,-22 C28,-22 32,4 0,24Z" fill="url(#lg-red)" stroke="#8a0f1f" stroke-width="2"/><ellipse cx="-12" cy="-10" rx="5" ry="3.5" fill="#fff" opacity=".55" transform="rotate(-30 -12 -10)"/></g>`);
+add('ginger', 'more', `<g filter="url(#fShadow)" fill="#c27a3a"><circle cy="-22" r="12"/><rect x="-12" y="-12" width="24" height="30" rx="9"/><rect x="-30" y="-10" width="22" height="10" rx="5" transform="rotate(15 -19 -5)"/><rect x="8" y="-10" width="22" height="10" rx="5" transform="rotate(-15 19 -5)"/><rect x="-14" y="10" width="11" height="26" rx="5.5" transform="rotate(12 -8 12)"/><rect x="3" y="10" width="11" height="26" rx="5.5" transform="rotate(-12 8 12)"/></g><g fill="#fff"><circle cx="-4" cy="-24" r="2"/><circle cx="4" cy="-24" r="2"/><circle cy="-4" r="2.3" fill="#e0233a"/><circle cy="5" r="2.3" fill="#3ddc84"/></g><path d="M-5,-18 Q0,-14 5,-18" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`);
+add('hat', 'more', `<g filter="url(#fShadow)"><path d="M-26,14 C-22,-14 -4,-34 18,-30 C30,-28 34,-14 32,-4 C24,-16 14,-14 12,-8 L24,14Z" fill="#e0233a"/><rect x="-32" y="10" width="62" height="16" rx="8" fill="#fff"/><circle cx="33" cy="-4" r="8" fill="#fff"/></g>`);
+add('holly', 'more', `<g filter="url(#fShadow)"><path d="M0,0 C-10,-6 -22,-4 -34,-14 C-30,-6 -34,0 -30,6 C-24,4 -20,10 -14,8 C-10,4 -4,6 0,0Z" fill="#1f8a44" stroke="#0f4a24" stroke-width="1.5"/><path d="M0,0 C10,-6 22,-4 34,-14 C30,-6 34,0 30,6 C24,4 20,10 14,8 C10,4 4,6 0,0Z" fill="#26a050" stroke="#0f4a24" stroke-width="1.5"/><circle cx="-6" cy="4" r="7" fill="#e0233a"/><circle cx="6" cy="5" r="7" fill="#c21b30"/><circle cy="-5" r="7" fill="#ff3b4e"/><circle cx="-2" cy="-7" r="2" fill="#fff" opacity=".7"/></g>`);
+add('sock', 'more', `<g filter="url(#fShadow)"><path d="M-12,-22 L12,-22 L12,10 C12,18 18,22 26,22 C34,22 34,36 24,36 L2,36 C-10,36 -14,26 -12,14Z" fill="#e0233a"/><rect x="-16" y="-32" width="32" height="14" rx="5" fill="#fff"/><path d="M-12,0 L12,0 M-12,10 L10,10" stroke="#fff" stroke-width="3" opacity=".7"/></g>`);
+
+const PALETTES = [
+  { k:'multi', name:'หลากสี', c:['#ff3b4e', '#ffd23f', '#3ddc84', '#3fa9ff', '#ff6ec7'] },
+  { k:'warm',  name:'วอร์ม', c:['#ffd36b', '#ffb84a'] },
+  { k:'cool',  name:'ฟ้าขาว', c:['#8fd3ff', '#ffffff'] },
+  { k:'pink',  name:'ชมพู', c:['#ff6ec7', '#ffffff', '#ffb3de'] }
+];
+
+/* =========================================================
+   ข้อความที่พิมพ์เอง
+   ========================================================= */
+const FONTS = [
+  { f:'Sriracha', w:400, n:'ลายมือ' },
+  { f:'Mitr',     w:600, n:'ตัวหนา' },
+  { f:'Itim',     w:400, n:'น่ารัก' },
+  { f:'Mali',     w:700, n:'การ์ตูน' },
+  { f:'Charm',    w:700, n:'วิจิตร' },
+  { f:'Chonburi', w:400, n:'คลาสสิก' }
+];
+const TCOLORS = ['#d62839', '#1f7a3a', '#e0a800', '#2d6fd6', '#ff4fa0', '#7b3fd1', '#ffffff', '#2b1d14'];
+const TSTYLES = [['outline', 'ขอบขาว'], ['banner', 'ป้ายริบบิ้น'], ['glow', 'เรืองแสง'], ['gold', 'ตัวทอง']];
+const PHRASES = ['Merry Christmas', 'สุขสันต์วันคริสต์มาส', 'Happy New Year 2027', 'สวัสดีปีใหม่ 2570', 'ต้นนี้ต้องจึ้ง!', 'Ho Ho Ho! 🎅', 'รักทุกคน ❤️', 'ขอให้ปีหน้าปังกว่าเดิม'];
+const TSIZE = 54, LH = 1.22;
+let tcur = { txt: '', font: 'Sriracha', color: '#d62839', style: 'outline' };
+const fontOf = t => FONTS.find(f => f.f === t.font) || FONTS[0];
+const fontStr = F => `${F.w} ${TSIZE}px "${F.f}", Mitr, sans-serif`;
+const mctx = document.createElement('canvas').getContext('2d');
+function measure(line, F) { mctx.font = fontStr(F); return mctx.measureText(line).width; }
+function textLines(t) { const l = String(t.txt || '').split('\n').map(s => s.trim()).filter(Boolean).slice(0, 3); return l.length ? l : ['ข้อความ']; }
+function textBox(t) {
+  const F = fontOf(t), lines = textLines(t);
+  const w = Math.max(...lines.map(l => measure(l, F))), h = lines.length * TSIZE * LH;
+  return { F, lines, w, h, y0: -(lines.length - 1) * TSIZE * LH / 2 };
+}
+const fg = t => t.style === 'banner' ? (isLight(t.color) ? '#2b1d14' : '#fff') : t.color;
+const edge = c => isLight(c) ? '#2b1d14' : '#fff';
+function textInner(t) {
+  const { F, lines, w, h, y0 } = textBox(t);
+  const tsp = lines.map((l, i) => `<tspan x="0" y="${(y0 + i * TSIZE * LH).toFixed(1)}">${esc(l)}</tspan>`).join('');
+  const base = `text-anchor="middle" dominant-baseline="central" font-family="'${F.f}', Mitr, sans-serif" font-weight="${F.w}" font-size="${TSIZE}" stroke-linejoin="round" paint-order="stroke"`;
+  let s = `<rect x="${(-w / 2 - 24).toFixed(1)}" y="${(-h / 2 - 14).toFixed(1)}" width="${(w + 48).toFixed(1)}" height="${(h + 28).toFixed(1)}" fill="#000" fill-opacity=".001"/>`;
+  if (t.style === 'banner') {
+    const bw = w + 60, bh = h + 22, x = -bw / 2, y = -bh / 2, d = shade(t.color, .7);
+    s += `<g filter="url(#fShadow)"><path d="M${x + 10},${y + 14} L${x - 30},${y + 10} L${x - 16},${y + bh / 2 + 6} L${x - 30},${y + bh + 2} L${x + 10},${y + bh - 4}Z" fill="${d}"/><path d="M${-x - 10},${y + 14} L${-x + 30},${y + 10} L${-x + 16},${y + bh / 2 + 6} L${-x + 30},${y + bh + 2} L${-x - 10},${y + bh - 4}Z" fill="${d}"/>`;
+    s += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${Math.min(bh / 2, 22)}" fill="${t.color}"/><rect x="${(x + 6).toFixed(1)}" y="${(y + 5).toFixed(1)}" width="${(bw - 12).toFixed(1)}" height="${(bh - 10).toFixed(1)}" rx="${Math.min(bh / 2 - 5, 17)}" fill="none" stroke="${fg(t)}" stroke-opacity=".45" stroke-width="2" stroke-dasharray="6 6"/></g>`;
+    s += `<text ${base} fill="${fg(t)}">${tsp}</text>`;
+  } else if (t.style === 'glow') {
+    s += `<text ${base} fill="${t.color}" stroke="${t.color}" stroke-width="12" filter="url(#fGlow)">${tsp}</text>`;
+    s += `<text ${base} fill="#fff" stroke="${t.color}" stroke-width="5">${tsp}</text>`;
+  } else if (t.style === 'gold') {
+    s += `<g filter="url(#fShadow)"><text ${base} fill="#fff" stroke="#fff" stroke-width="14">${tsp}</text></g>`;
+    s += `<text ${base} fill="url(#lg-goldv)" stroke="#7a4a00" stroke-width="4">${tsp}</text>`;
+  } else {
+    s += `<g filter="url(#fShadow)"><text ${base} fill="${t.color}" stroke="${edge(t.color)}" stroke-width="12">${tsp}</text></g>`;
+  }
+  return s;
+}
+/* same look drawn on canvas, so the saved photo keeps the real font */
+function drawTextCanvas(ctx, it, sc) {
+  const t = it.t, { F, lines, w, h, y0 } = textBox(t), k = it.s * sc;
+  ctx.save();
+  ctx.translate(it.x * sc, it.y * sc); ctx.rotate(it.r * Math.PI / 180); ctx.scale(k, k);
+  ctx.font = fontStr(F); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  const each = fn => lines.forEach((l, i) => fn(l, y0 + i * TSIZE * LH));
+  const shadow = on => { ctx.shadowColor = on ? 'rgba(0,0,0,.35)' : 'transparent'; ctx.shadowOffsetY = on ? 3 * k : 0; ctx.shadowBlur = on ? 5 * k : 0; };
+  if (t.style === 'banner') {
+    const bw = w + 60, bh = h + 22, x = -bw / 2, y = -bh / 2, d = shade(t.color, .7);
+    shadow(true); ctx.fillStyle = d;
+    for (const m of [1, -1]) { ctx.beginPath(); ctx.moveTo(m * (x + 10), y + 14); ctx.lineTo(m * (x - 30), y + 10); ctx.lineTo(m * (x - 16), y + bh / 2 + 6); ctx.lineTo(m * (x - 30), y + bh + 2); ctx.lineTo(m * (x + 10), y + bh - 4); ctx.closePath(); ctx.fill(); }
+    ctx.fillStyle = t.color; ctx.beginPath(); ctx.roundRect(x, y, bw, bh, Math.min(bh / 2, 22)); ctx.fill();
+    shadow(false);
+    ctx.setLineDash([6, 6]); ctx.lineWidth = 2; ctx.strokeStyle = fg(t); ctx.globalAlpha = .45;
+    ctx.beginPath(); ctx.roundRect(x + 6, y + 5, bw - 12, bh - 10, Math.min(bh / 2 - 5, 17)); ctx.stroke();
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+    ctx.fillStyle = fg(t); each((l, yy) => ctx.fillText(l, 0, yy));
+  } else if (t.style === 'glow') {
+    ctx.shadowColor = t.color; ctx.shadowBlur = 22 * k;
+    ctx.strokeStyle = t.color; ctx.lineWidth = 10; ctx.fillStyle = t.color;
+    each((l, yy) => { ctx.strokeText(l, 0, yy); ctx.fillText(l, 0, yy); });
+    ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
+    ctx.lineWidth = 5; ctx.fillStyle = '#fff';
+    each((l, yy) => { ctx.strokeText(l, 0, yy); ctx.fillText(l, 0, yy); });
+  } else if (t.style === 'gold') {
+    shadow(true); ctx.strokeStyle = '#fff'; ctx.lineWidth = 14; ctx.fillStyle = '#fff';
+    each((l, yy) => { ctx.strokeText(l, 0, yy); ctx.fillText(l, 0, yy); });
+    shadow(false);
+    const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, '#fff4a8'); g.addColorStop(.5, '#f6c531'); g.addColorStop(1, '#b37a06');
+    ctx.strokeStyle = '#7a4a00'; ctx.lineWidth = 4; ctx.fillStyle = g;
+    each((l, yy) => { ctx.strokeText(l, 0, yy); ctx.fillText(l, 0, yy); });
+  } else {
+    shadow(true); ctx.strokeStyle = edge(t.color); ctx.lineWidth = 12;
+    each((l, yy) => ctx.strokeText(l, 0, yy));
+    shadow(false); ctx.fillStyle = t.color;
+    each((l, yy) => ctx.fillText(l, 0, yy));
+  }
+  ctx.restore();
+}
+
+/* =========================================================
+   ตัวละครเสมือนตัวเอง (Avatar)
+   ========================================================= */
+const SKINS = ['#ffe3c8', '#f5c7a1', '#e2a77a', '#c4895c', '#93603d', '#5f3d26'];
+const HAIRC = ['#2b1d14', '#5b3a22', '#9a5f2c', '#e6c06a', '#c8452f', '#ff8fc4', '#6f8cff', '#ececec'];
+const TOPC = ['#d62839', '#1f7a3a', '#2d6fd6', '#f4c542', '#ff74b6', '#7b3fd1', '#f4f1ec', '#2b2b38'];
+const SCARFC = { red: '#e0233a', green: '#1f8a44', gold: '#f4c542', blue: '#4d97f0' };
+const AV_OPTS = [
+  { k:'hair',   n:'ทรงผม',  crop:'head', o:[['short','สั้น'],['spiky','ตั้ง'],['bob','บ๊อบ'],['long','ยาว'],['bun','มวย'],['twin','แกละ'],['curly','หยิก'],['buzz','เกรียน']] },
+  { k:'eyes',   n:'ดวงตา',  crop:'face', o:[['dot','กลมโต'],['sparkle','วิ้ง ๆ'],['happy','ยิ้มตา'],['wink','ขยิบตา'],['calm','เรียบ ๆ']] },
+  { k:'mouth',  n:'ปาก',    crop:'face', o:[['smile','ยิ้ม'],['grin','หัวเราะ'],['cat','ปากแมว'],['o','ว้าว'],['tongue','แลบลิ้น']] },
+  { k:'hat',    n:'หมวก / ที่คาดผม', crop:'head', o:[['none','ไม่ใส่'],['santa','ซานต้า'],['antler','เขากวาง'],['beanie','ไหมพรม'],['elf','เอลฟ์'],['crown','มงกุฎ'],['bow','โบว์']] },
+  { k:'glass',  n:'แว่นตา', crop:'face', o:[['none','ไม่ใส่'],['round','แว่นกลม'],['sun','แว่นดำ'],['heart','แว่นหัวใจ']] },
+  { k:'outfit', n:'ชุด',    crop:'body', o:[['sweater','สเวตเตอร์'],['stripe','ลายทาง'],['tree','ลายต้นไม้'],['reindeer','ลายกวาง'],['santa','ชุดซานต้า'],['hoodie','ฮู้ดดี้']] },
+  { k:'scarf',  n:'ผ้าพันคอ', crop:'body', o:[['none','ไม่ใส่'],['red','แดง'],['green','เขียว'],['gold','ทอง'],['blue','ฟ้า']] },
+  { k:'pose',   n:'ท่าทาง', crop:'full', o:[['wave','โบกมือ'],['peace','ชูสองนิ้ว'],['up','ชูสองมือ'],['gift','ถือของขวัญ'],['stand','ยืนตรง']] }
+];
+const AV_DEFAULT = { skin: 1, hair: 'short', hc: 0, eyes: 'dot', mouth: 'smile', hat: 'santa', glass: 'none', outfit: 'sweater', top: 0, scarf: 'none', pose: 'wave', blush: true };
+let acur = { ...AV_DEFAULT };
+const INK = '#2b1d14';
+function hairBack(st, c) {
+  const d = shade(c, .8);
+  if (st === 'bob') return `<path d="M-58,-60 C-64,-124 64,-124 58,-60 L60,-22 Q48,-12 38,-24 L38,-50 L-38,-50 L-38,-24 Q-48,-12 -60,-22Z" fill="${c}"/>`;
+  if (st === 'long') return `<path d="M-58,-62 C-66,-126 66,-126 58,-62 L64,34 Q50,46 34,34 L34,-40 L-34,-40 L-34,34 Q-50,46 -64,34Z" fill="${c}"/><path d="M40,-30 L44,30 M-40,-30 L-44,30" stroke="${d}" stroke-width="3" opacity=".5"/>`;
+  if (st === 'bun') return `<circle cy="-118" r="22" fill="${c}"/><path d="M-14,-104 Q0,-96 14,-104" stroke="${d}" stroke-width="3" fill="none"/>`;
+  if (st === 'twin') return `<ellipse cx="-66" cy="-30" rx="15" ry="34" fill="${c}"/><ellipse cx="66" cy="-30" rx="15" ry="34" fill="${c}"/><circle cx="-58" cy="-66" r="9" fill="#ff5ca8"/><circle cx="58" cy="-66" r="9" fill="#ff5ca8"/>`;
+  if (st === 'curly') { let s = ''; for (let i = 0; i <= 12; i++) { const a = Math.PI * (1.05 - i / 12 * 1.1) ; s += `<circle cx="${(Math.cos(a) * 52).toFixed(1)}" cy="${(-66 - Math.sin(a) * 50).toFixed(1)}" r="17" fill="${c}"/>`; } return s + `<circle cx="-56" cy="-40" r="14" fill="${c}"/><circle cx="56" cy="-40" r="14" fill="${c}"/>`; }
+  return '';
+}
+function hairFront(st, c) {
+  if (st === 'spiky') return `<path d="M-52,-56 L-58,-84 L-44,-90 L-46,-112 L-24,-104 L-16,-126 L0,-110 L14,-128 L24,-106 L46,-114 L44,-92 L58,-86 L52,-56 C46,-76 30,-84 0,-82 C-30,-84 -46,-76 -52,-56Z" fill="${c}"/>`;
+  if (st === 'bob' || st === 'twin') return `<path d="M-54,-56 C-60,-120 60,-120 54,-56 C52,-68 48,-76 42,-80 Q22,-70 4,-82 Q-20,-70 -42,-80 C-48,-74 -52,-66 -54,-56Z" fill="${c}"/>`;
+  if (st === 'long') return `<path d="M-54,-48 C-62,-122 62,-122 54,-48 C50,-74 36,-90 12,-92 C0,-78 -30,-70 -54,-48Z" fill="${c}"/>`;
+  if (st === 'curly') { let s = ''; [[-36, -92], [-14, -100], [10, -100], [32, -94], [-48, -76], [48, -76]].forEach(([x, y]) => s += `<circle cx="${x}" cy="${y}" r="15" fill="${c}"/>`); return s; }
+  if (st === 'buzz') return `<path d="M-50,-62 C-54,-116 54,-116 50,-62 C40,-92 -40,-92 -50,-62Z" fill="${c}" opacity=".85"/>`;
+  return `<path d="M-52,-58 C-58,-118 58,-118 52,-58 C50,-74 40,-84 26,-86 C14,-76 -10,-74 -30,-80 C-40,-76 -48,-70 -52,-58Z" fill="${c}"/>`; // short / bun
+}
+function eyes(st) {
+  const dot = (x, big) => `<ellipse cx="${x}" cy="-56" rx="${big ? 7 : 5.5}" ry="${big ? 9 : 7}" fill="${INK}"/><circle cx="${x + 2}" cy="${big ? -60 : -59}" r="${big ? 2.8 : 2}" fill="#fff"/>${big ? `<circle cx="${x - 2.5}" cy="-52" r="1.4" fill="#fff"/>` : ''}`;
+  const arc = x => `<path d="M${x - 7},-54 Q${x},-64 ${x + 7},-54" stroke="${INK}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`;
+  if (st === 'sparkle') return dot(-18, 1) + dot(18, 1);
+  if (st === 'happy') return arc(-18) + arc(18);
+  if (st === 'wink') return dot(-18) + arc(18);
+  if (st === 'calm') return `<path d="M-25,-56 L-11,-56 M11,-56 L25,-56" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/>`;
+  return dot(-18) + dot(18);
+}
+function mouth(st) {
+  if (st === 'grin') return `<path d="M-12,-39 Q0,-20 12,-39Z" fill="#8a1f2b"/><ellipse cy="-31" rx="5" ry="3" fill="#ff7b8a"/>`;
+  if (st === 'cat') return `<path d="M-10,-38 Q-5,-31 0,-37 Q5,-31 10,-38" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  if (st === 'o') return `<ellipse cy="-35" rx="5" ry="6.5" fill="#8a1f2b"/>`;
+  if (st === 'tongue') return `<path d="M-10,-39 Q0,-30 10,-39" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-1,-34 q5,11 10,0Z" fill="#ff7b8a"/>`;
+  return `<path d="M-10,-39 Q0,-29 10,-39" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+}
+function glasses(st) {
+  if (st === 'round') return `<g fill="#fff" fill-opacity=".18" stroke="${INK}" stroke-width="3"><circle cx="-18" cy="-56" r="12"/><circle cx="18" cy="-56" r="12"/></g><path d="M-6,-57 Q0,-61 6,-57 M-30,-58 L-46,-62 M30,-58 L46,-62" stroke="${INK}" stroke-width="3" fill="none"/>`;
+  if (st === 'sun') return `<rect x="-33" y="-65" width="27" height="17" rx="6" fill="#16161f"/><rect x="6" y="-65" width="27" height="17" rx="6" fill="#16161f"/><path d="M-6,-60 L6,-60 M-33,-60 L-46,-63 M33,-60 L46,-63" stroke="#16161f" stroke-width="3"/><path d="M-28,-61 L-20,-61 M11,-61 L19,-61" stroke="#fff" stroke-width="2.5" opacity=".6" stroke-linecap="round"/>`;
+  if (st === 'heart') { const h = x => `<path transform="translate(${x} -57)" d="M0,11 C-16,1 -14,-11 -6,-11 C-2,-11 0,-8 0,-5 C0,-8 2,-11 6,-11 C14,-11 16,1 0,11Z" fill="#ff3b6b" stroke="#a3103a" stroke-width="2"/>`; return h(-18) + h(18) + `<path d="M-5,-58 L5,-58 M-31,-60 L-46,-63 M31,-60 L46,-63" stroke="#a3103a" stroke-width="3"/>`; }
+  return '';
+}
+function hat(st) {
+  if (st === 'santa') return `<path d="M-52,-92 Q-36,-156 34,-142 Q64,-134 74,-98 L60,-96 Q50,-118 32,-116 Q46,-102 52,-92Z" fill="#d62839"/><path d="M-30,-118 Q0,-140 30,-130" stroke="#fff" stroke-width="3" opacity=".25" fill="none"/><rect x="-60" y="-104" width="120" height="24" rx="12" fill="#fff"/><circle cx="72" cy="-96" r="13" fill="#fff"/>`;
+  if (st === 'antler') { const a = m => `<path d="M${m * 26},-104 C${m * 30},-122 ${m * 34},-136 ${m * 30},-152 M${m * 31},-128 C${m * 40},-132 ${m * 48},-136 ${m * 52},-148 M${m * 33},-140 C${m * 22},-146 ${m * 18},-152 ${m * 18},-160" stroke="#8a5a2b" stroke-width="7" fill="none" stroke-linecap="round"/>`; return `<path d="M-52,-80 Q0,-132 52,-80" stroke="#6b3e1a" stroke-width="7" fill="none"/>` + a(-1) + a(1); }
+  if (st === 'beanie') return `<path d="M-54,-80 C-56,-142 56,-142 54,-80Z" fill="#2d6fd6"/><path d="M-30,-124 L-30,-90 M-10,-132 L-10,-90 M10,-132 L10,-90 M30,-124 L30,-90" stroke="#1c4ea3" stroke-width="4"/><rect x="-58" y="-92" width="116" height="20" rx="9" fill="#1c4ea3"/><circle cy="-138" r="14" fill="#fff"/>`;
+  if (st === 'elf') return `<path d="M-52,-84 C-30,-132 30,-162 74,-152 C42,-132 42,-110 52,-84Z" fill="#1f8a44"/><rect x="-56" y="-94" width="112" height="18" rx="8" fill="#d62839"/><path d="M-56,-85 L56,-85" stroke="#fff" stroke-width="3" stroke-dasharray="8 8"/><circle cx="76" cy="-152" r="9" fill="url(#lg-gold)" stroke="#a87100" stroke-width="2"/>`;
+  if (st === 'crown') return `<path d="M-38,-98 L-40,-136 L-20,-114 L0,-142 L20,-114 L40,-136 L38,-98Z" fill="url(#lg-gold)" stroke="#a87100" stroke-width="2.5" stroke-linejoin="round"/><circle cy="-112" r="6" fill="#e0233a"/><circle cx="-24" cy="-106" r="4" fill="#2d7be0"/><circle cx="24" cy="-106" r="4" fill="#2d7be0"/>`;
+  if (st === 'bow') return `<g transform="translate(30 -104) rotate(18) scale(.55)">${bow('#ff74b6', '#b3206a')}</g>`;
+  return '';
+}
+function arm(pts, col, sk) {
+  const [a, b, c] = pts;
+  return `<path d="M${a[0]},${a[1]} Q${b[0]},${b[1]} ${c[0]},${c[1]}" stroke="${shade(col, .85)}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M${a[0]},${a[1]} Q${b[0]},${b[1]} ${c[0]},${c[1]}" stroke="${col}" stroke-width="16" fill="none" stroke-linecap="round"/><circle cx="${c[0]}" cy="${c[1]}" r="10" fill="${sk}"/>`;
+}
+const DOWN = m => [[m * 36, 4], [m * 50, 36], [m * 48, 64]];
+function avatarSVG(a) {
+  const sk = SKINS[a.skin] || SKINS[1], skD = shade(sk, .86), hc = HAIRC[a.hc] || HAIRC[0];
+  const top = a.outfit === 'santa' ? '#d62839' : (TOPC[a.top] || TOPC[0]), topD = shade(top, .78);
+  const pants = a.outfit === 'santa' ? '#c21b30' : '#33405e', shoe = a.outfit === 'santa' ? '#16161f' : '#5a3a22';
+  const pat = isLight(top) ? '#d62839' : '#fff';
+  let s = `<ellipse cy="140" rx="54" ry="9" fill="#000" opacity=".22"/>`;
+  s += hairBack(a.hair, hc);
+  // legs + shoes
+  s += `<rect x="-28" y="62" width="24" height="66" rx="9" fill="${pants}"/><rect x="4" y="62" width="24" height="66" rx="9" fill="${pants}"/>`;
+  s += `<ellipse cx="-18" cy="130" rx="18" ry="9" fill="${shoe}"/><ellipse cx="18" cy="130" rx="18" ry="9" fill="${shoe}"/>`;
+  if (a.outfit === 'hoodie') s += `<path d="M-46,-6 Q-48,-30 0,-30 Q48,-30 46,-6 Q0,14 -46,-6Z" fill="${topD}"/>`;
+  // torso
+  s += `<path d="M-40,-4 Q-46,40 -43,76 Q0,84 43,76 Q46,40 40,-4 Q20,-14 0,-14 Q-20,-14 -40,-4Z" fill="${top}"/>`;
+  if (a.outfit === 'stripe') s += [12, 32, 52].map(y => `<path d="M${y < 20 ? -42 : -44},${y} L${y < 20 ? 42 : 44},${y}" stroke="${pat}" stroke-width="8" opacity=".9"/>`).join('');
+  if (a.outfit === 'tree') s += `<path d="M0,6 L-16,30 L-8,30 L-20,50 L20,50 L8,30 L16,30Z" fill="#2fae5a" stroke="#fff" stroke-width="2"/><path d="${starPath(6, 2.6)}" transform="translate(0 6)" fill="#f4c542"/><circle cx="-6" cy="40" r="2.4" fill="#ff3b4e"/><circle cx="7" cy="34" r="2.4" fill="#ffd23f"/>`;
+  if (a.outfit === 'reindeer') s += `<path d="M-12,14 L-20,0 M-16,6 L-24,6 M12,14 L20,0 M16,6 L24,6" stroke="#8a5a2b" stroke-width="3.5" stroke-linecap="round"/><ellipse cy="30" rx="15" ry="17" fill="#a0662e"/><circle cx="-5" cy="26" r="2.2" fill="${INK}"/><circle cx="5" cy="26" r="2.2" fill="${INK}"/><circle cy="38" r="5" fill="#e0233a"/>`;
+  if (a.outfit === 'santa') s += `<rect x="-8" y="-12" width="16" height="88" fill="#fff"/><rect x="-44" y="46" width="88" height="11" fill="#16161f"/><rect x="-9" y="44" width="18" height="15" rx="2" fill="none" stroke="#f4c542" stroke-width="3.5"/>`;
+  if (a.outfit === 'hoodie') s += `<path d="M-8,-8 L-10,22 M8,-8 L10,22" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M-24,40 L24,40 L28,64 L-28,64Z" fill="${topD}"/>`;
+  if (a.outfit === 'sweater') s += `<g fill="${pat}" opacity=".85">${[-28, -14, 0, 14, 28].map((x, i) => `<path transform="translate(${x} ${i % 2 ? 26 : 18})" d="M0,-5 L1.5,-1.5 L5,0 L1.5,1.5 L0,5 L-1.5,1.5 L-5,0 L-1.5,-1.5Z"/>`).join('')}</g>`;
+  s += a.outfit === 'santa' ? `<path d="M-43,68 Q0,76 43,68 L43,80 Q0,88 -43,80Z" fill="#fff"/>` : `<path d="M-43,66 Q0,74 43,66 L43,77 Q0,85 -43,77Z" fill="${topD}"/>`;
+  // arms by pose
+  let L = DOWN(-1), R = DOWN(1), extra = '';
+  if (a.pose === 'wave') { R = [[36, 2], [64, -16], [62, -56]]; extra = `<path d="M78,-70 Q84,-60 80,-48 M86,-78 Q96,-60 88,-42" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`; }
+  if (a.pose === 'peace') { R = [[36, 2], [66, 18], [56, -24]]; extra = `<g fill="${sk}" stroke="${skD}" stroke-width="1.5"><rect x="48" y="-48" width="7" height="22" rx="3.5" transform="rotate(-14 52 -30)"/><rect x="58" y="-48" width="7" height="22" rx="3.5" transform="rotate(12 61 -30)"/></g>`; }
+  if (a.pose === 'up') { L = [[-36, 2], [-62, -22], [-64, -60]]; R = [[36, 2], [62, -22], [64, -60]]; }
+  if (a.pose === 'gift') { L = [[-36, 4], [-48, 36], [-24, 48]]; R = [[36, 4], [48, 36], [24, 48]]; }
+  if (a.pose === 'peace') s += extra;
+  s += arm(L, top, sk) + arm(R, top, sk);
+  if (a.pose === 'gift') s += `<g transform="translate(0 44)"><rect x="-26" y="-18" width="52" height="40" rx="4" fill="#2fae5a"/><rect x="-5" y="-18" width="10" height="40" fill="#f4c542"/><rect x="-26" y="-2" width="52" height="8" fill="#f4c542"/><path d="M0,-18 C-6,-34 -24,-30 -14,-18Z M0,-18 C6,-34 24,-30 14,-18Z" fill="#f4c542" stroke="#a87100" stroke-width="1.5"/></g><circle cx="-27" cy="48" r="10" fill="${sk}"/><circle cx="27" cy="48" r="10" fill="${sk}"/>`;
+  if (a.pose === 'wave') s += extra;
+  // scarf
+  if (SCARFC[a.scarf]) { const c = SCARFC[a.scarf], d = shade(c, .75); s += `<path d="M-36,-14 Q0,4 36,-14 L38,0 Q0,18 -38,0Z" fill="${c}"/><path d="M14,0 L26,0 L30,40 L16,42Z" fill="${d}"/><path d="M17,34 L30,33 M18,40 L30,38" stroke="#fff" stroke-width="2" opacity=".6"/>`; }
+  // neck + head
+  s += `<rect x="-10" y="-20" width="20" height="14" fill="${skD}"/>`;
+  s += `<circle cx="-49" cy="-56" r="9" fill="${sk}"/><circle cx="49" cy="-56" r="9" fill="${sk}"/>`;
+  s += `<circle cy="-62" r="50" fill="${sk}"/>`;
+  s += eyes(a.eyes) + mouth(a.mouth);
+  s += a.hat === 'antler' ? `<circle cy="-45" r="7" fill="#e0233a"/><circle cx="-2" cy="-47" r="2" fill="#fff" opacity=".7"/>` : `<ellipse cy="-46" rx="3.2" ry="2.2" fill="${skD}"/>`;
+  if (a.blush) s += `<ellipse cx="-31" cy="-42" rx="7.5" ry="4.5" fill="#ff7f9a" opacity=".45"/><ellipse cx="31" cy="-42" rx="7.5" ry="4.5" fill="#ff7f9a" opacity=".45"/>`;
+  s += hairFront(a.hair, hc);
+  s += glasses(a.glass) + hat(a.hat);
+  return s;
+}
+const CROPS = { head: '-82 -168 164 164', face: '-48 -88 96 96', body: '-72 -40 144 144', full: '-95 -170 190 320' };
+const avThumb = (a, crop) => `<svg viewBox="${CROPS[crop]}" xmlns="${NS}">${avatarSVG(a)}</svg>`;
+
+/* ---------- state ---------- */
+let state, undoStack = [], selId = null, nextId = 1;
+let drawMode = false, lightPal = 'multi', curCat = 'star', snowOn = true, soundOn = true;
+const freshState = () => ({ tree: 'classic', bg: 'night', lit: true, items: [] });
+const snap = () => JSON.stringify(state);
+const isFront = i => i.k === 'text' || i.k === 'avatar';
+function pushUndo() { undoStack.push(snap()); if (undoStack.length > 60) undoStack.shift(); $('#undoBtn').disabled = false; }
+function undo() {
+  if (!undoStack.length) return;
+  state = JSON.parse(undoStack.pop()); selId = null; editMark = null;
+  renderAll(); $('#undoBtn').disabled = !undoStack.length; sfx('undo');
+  if (curCat === 'text' || curCat === 'me') showCat(curCat);
+}
+
+/* ---------- rendering ---------- */
+function itemInner(it) {
+  if (it.k === 'text') return textInner(it.t);
+  if (it.k === 'avatar') return avatarSVG(it.a);
+  if (it.k === 'string') {
+    const pal = PALETTES.find(p => p.k === it.pal) || PALETTES[0];
+    let d = 'M' + it.pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L');
+    let s = `<path d="${d}" fill="none" stroke="#000" stroke-opacity=".001" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>`;
+    s += `<path d="${d}" fill="none" stroke="#24331f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    let acc = 14, idx = 0;
+    for (let i = 1; i < it.pts.length; i++) {
+      const [x0, y0] = it.pts[i - 1], [x1, y1] = it.pts[i];
+      const seg = Math.hypot(x1 - x0, y1 - y0);
+      while (acc <= seg) {
+        const t = acc / seg, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
+        s += `<g transform="translate(${x.toFixed(1)} ${(y + 9).toFixed(1)}) scale(.8)">${bulb(pal.c[idx++ % pal.c.length])}</g>`;
+        acc += 30;
+      }
+      acc -= seg;
+    }
+    return s;
+  }
+  return CAT[it.k] ? CAT[it.k].svg : '';
+}
+const tf = it => `translate(${it.x.toFixed(1)} ${it.y.toFixed(1)}) rotate(${it.r.toFixed(1)}) scale(${(it.s * (it.f || 1)).toFixed(3)} ${it.s.toFixed(3)})`;
+const tfc = it => `translate(${it.x.toFixed(1)}px,${it.y.toFixed(1)}px) rotate(${it.r.toFixed(1)}deg) scale(${(it.s * (it.f || 1)).toFixed(3)},${it.s.toFixed(3)})`;
+const itemMarkup = it => `<g class="it" data-id="${it.id}" transform="${tf(it)}">${itemInner(it)}</g>`;
+function renderItems() {
+  $('#itemLayer').innerHTML = state.items.map(itemMarkup).join('');
+  updateSel();
+}
+function renderOne(it) {
+  const el = elOf(it.id); if (!el) return renderItems();
+  el.innerHTML = itemInner(it); el.setAttribute('transform', tf(it)); updateSel();
+}
+function renderAll() {
+  $('#bgLayer').innerHTML = bgMarkup(state.bg);
+  $('#treeLayer').innerHTML = `<use href="#tree-${state.tree}"/>`;
+  stage.classList.toggle('lit', state.lit);
+  $('#litBtn').classList.toggle('on', state.lit);
+  document.querySelectorAll('.tree-opt').forEach(b => b.classList.toggle('on', b.dataset.k === state.tree));
+  document.querySelectorAll('.bg-opt').forEach(b => b.classList.toggle('on', b.dataset.k === state.bg));
+  renderItems();
+}
+const elOf = id => $(`#itemLayer .it[data-id="${id}"]`);
+const itemOf = id => state.items.find(i => i.id === id);
+function updateSel() {
+  const ring = $('#selRing');
+  const it = selId && itemOf(selId), el = selId && elOf(selId);
+  $('#toolbar').classList.toggle('show', !!it);
+  if (it) {
+    $('#toolbar [data-a="edit"]').hidden = !isFront(it);
+    $('#toolbar [data-a="flip"]').hidden = it.k === 'text';
+  }
+  if (!it || !el) { ring.innerHTML = ''; return; }
+  const b = el.getBBox();
+  const rad = Math.max(b.width, b.height) / 2 * it.s + 10;
+  const lx = b.x + b.width / 2 * 1, ly = b.y + b.height / 2;
+  const a = it.r * Math.PI / 180, fx = lx * (it.f || 1);
+  const cx = it.x + (fx * Math.cos(a) - ly * Math.sin(a)) * it.s, cy = it.y + (fx * Math.sin(a) + ly * Math.cos(a)) * it.s;
+  ring.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 8"/><circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="#d62839" stroke-width="3" stroke-dasharray="10 8" stroke-dashoffset="9"/>`;
+}
+function setItemTf(it) { const el = elOf(it.id); if (el) el.setAttribute('transform', tf(it)); updateSel(); }
+function select(id) {
+  selId = id; editMark = null; updateSel();
+  const it = id && itemOf(id);
+  if (it && it.k === 'text' && curCat === 'text') showCat('text');
+  else if (it && it.k === 'avatar' && curCat === 'me') showCat('me');
+  else if (!it && (curCat === 'text' || curCat === 'me')) syncEditing();
+}
+
+/* ---------- adding items ---------- */
+function randomTreePoint() {
+  const y = rnd(TOP_Y + 90, BASE_Y - 20);
+  const hw = (y - TOP_Y) / (BASE_Y - TOP_Y) * BASE_HW * .78;
+  return [CX + rnd(-hw, hw), y];
+}
+function insertItem(it) {
+  if (isFront(it)) state.items.push(it);
+  else { const i = state.items.findIndex(isFront); i < 0 ? state.items.push(it) : state.items.splice(i, 0, it); }
+}
+function popIn(it) {
+  const el = elOf(it.id);
+  if (el) el.animate([{ transform: tfc({ ...it, s: it.s * 1.6 }), opacity: .2 }, { transform: tfc(it), opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,1.6,.4,1)' });
+}
+function addItem(k, x, y, s) {
+  pushUndo();
+  const c = CAT[k];
+  const it = { id: nextId++, k, x, y, s: s || c.s0, r: 0 };
+  insertItem(it);
+  renderItems(); popIn(it);
+  sfx('pop'); hideHint();
+  return it;
+}
+/* ---------- auto decorate ---------- */
+const THEMES = {
+  classic:  [{ b:['ball-red','ball-gold'], w:['bow-red','bow-gold'], l:'warm' }, { b:['ball-red','ball-green','ball-gold','ball-candy'], w:['bow-red'], l:'multi' }],
+  snowy:    [{ b:['ball-blue','ball-silver','ball-snow'], w:['bow-white','bow-blue'], l:'cool' }, { b:['ball-red','ball-silver'], w:['bow-red'], l:'warm' }],
+  pink:     [{ b:['ball-pink','ball-silver','ball-purple'], w:['bow-white','bow-pink'], l:'pink' }, { b:['ball-gold','ball-silver','ball-pink'], w:['bow-gold'], l:'warm' }],
+  gold:     [{ b:['ball-red','ball-silver'], w:['bow-red','bow-velvet'], l:'warm' }, { b:['ball-purple','ball-silver','ball-glitter'], w:['bow-white'], l:'cool' }],
+  frost:    [{ b:['ball-blue','ball-silver','ball-teal'], w:['bow-blue','bow-white'], l:'cool' }, { b:['ball-pink','ball-purple','ball-silver'], w:['bow-pink'], l:'pink' }],
+  midnight: [{ b:['ball-gold','ball-silver'], w:['bow-gold','bow-white'], l:'warm' }, { b:['ball-red','ball-gold','ball-candy'], w:['bow-red'], l:'multi' }]
+};
+const EXTRAS = ['bell', 'cane', 'snowflake', 'heart', 'ginger', 'holly', 'sock', 'sparkle', 'star-mini'];
+let autoRound = 0;
+function hwAt(y) { return (y - TOP_Y) / (BASE_Y - TOP_Y) * BASE_HW; }
+function spread(n, gap, taken) {
+  const out = [];
+  for (let tries = 0; out.length < n && tries < n * 400; tries++) {
+    const y = rnd(TOP_Y + 95, BASE_Y - 30), hw = hwAt(y) * .8, x = CX + rnd(-hw, hw);
+    if ([...taken, ...out].every(p => Math.hypot(p[0] - x, p[1] - y) > gap)) out.push([x, y]);
+  }
+  taken.push(...out);
+  return out;
+}
+function swag(y, sag, k) {
+  const pts = [], hw = hwAt(y) * .9;
+  for (let i = 0; i <= 24; i++) { const t = i / 24, x = CX - hw + 2 * hw * t; pts.push([x, y + sag * (1 - (2 * t - 1) ** 2) - (t - .5) * k]); }
+  const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+  return { id: nextId++, k: 'string', x: cx, y: cy, s: 1, r: 0, pts: pts.map(p => [p[0] - cx, p[1] - cy]) };
+}
+function lightSwags(pal) { return [300, 445, 590, 735].map((y, i) => Object.assign(swag(y, 26 + i * 4, (i % 2 ? 1 : -1) * 40), { pal })); }
+function taken() { return state.items.filter(i => i.k !== 'string' && !isFront(i)).map(i => [i.x, i.y]); }
+function mk(k, x, y, s, r = 0) { return { id: nextId++, k, x, y, s: s || CAT[k].s0, r }; }
+function placeNew(list, magic) {
+  const front = state.items.filter(isFront);
+  state.items = state.items.filter(i => !isFront(i)).concat(list, front);
+  selId = null; renderItems(); hideHint();
+  list.forEach((it, i) => {
+    const el = elOf(it.id); if (!el) return;
+    el.animate([{ transform: tfc({ ...it, s: 0.01 }), opacity: 0 }, { transform: tfc({ ...it, s: it.s * 1.3 }), opacity: 1, offset: .7 }, { transform: tfc(it), opacity: 1 }],
+      { duration: 380, delay: i * (magic ? 45 : 70), fill: 'backwards', easing: 'ease-out' });
+  });
+  list.forEach((_, i) => { if (i % 3 === 0) setTimeout(() => sfx('pop'), i * (magic ? 45 : 70)); });
+}
+function autoDecorate() {
+  if (drawMode) setDraw(false);
+  pushUndo();
+  const th = THEMES[state.tree] || THEMES.classic;
+  const t = th[autoRound++ % th.length];
+  state.items = state.items.filter(isFront); state.lit = true; renderAll();
+  const tk = [[CX, TOP_Y]];
+  const list = [mk(Math.random() < .75 ? 'star-gold' : 'star-glow', CX, TOP_Y - 10, 1.7)];
+  list[0].top = true;
+  list.push(...lightSwags(t.l));
+  spread(15, 58, tk).forEach(([x, y]) => list.push(mk(pick(t.b), x, y, rnd(.75, 1))));
+  spread(5, 70, tk).forEach(([x, y]) => list.push(mk(pick(t.w), x, y, rnd(.7, .85), rnd(-12, 12))));
+  const ex = [...EXTRAS].sort(() => Math.random() - .5).slice(0, 4);
+  spread(4, 60, tk).forEach(([x, y], i) => list.push(mk(ex[i], x, y, .8, rnd(-15, 15))));
+  list.push(mk('gift-red', CX - 190, 920, 1.25, -4), mk('gift-blue', CX + 185, 925, 1.15, 5), mk(pick(['gift-red', 'gift-blue']), CX - 255, 945, .9, 8));
+  placeNew(list, true);
+  setTimeout(() => { sfx('save'); toast('ตกแต่งเสร็จแล้ว! ต่อด้วย ✏️ พิมพ์ข้อความ หรือ 🧑‍🎄 สร้างตัวฉัน ได้เลย'); }, list.length * 45 + 200);
+}
+function autoFill(cat) {
+  if (drawMode) setDraw(false);
+  pushUndo();
+  const keys = Object.keys(CAT).filter(k => CAT[k].cat === cat);
+  const tk = taken(), list = [];
+  if (cat === 'light') {
+    state.items = state.items.filter(i => i.k !== 'string');
+    list.push(...lightSwags(lightPal));
+    state.lit = true; stage.classList.add('lit'); $('#litBtn').classList.add('on');
+  } else if (cat === 'star') {
+    if (!state.items.some(i => i.top)) { const s = mk('star-gold', CX, TOP_Y - 10, 1.7); s.top = true; list.push(s); tk.push([CX, TOP_Y]); }
+    spread(6, 60, tk).forEach(([x, y]) => list.push(mk(pick(keys.filter(k => k !== 'star-gold' && k !== 'star-glow')), x, y, rnd(.55, .75), rnd(-20, 20))));
+  } else {
+    const n = { ball: 14, bow: 6, more: 6 }[cat] || 6;
+    spread(n, cat === 'ball' ? 55 : 66, tk).forEach(([x, y]) => list.push(mk(pick(keys), x, y, rnd(.7, .95), cat === 'ball' ? 0 : rnd(-15, 15))));
+  }
+  if (!list.length) { toast('ต้นไม้เต็มแล้ว! ลองลบบางชิ้นก่อนนะ'); undoStack.pop(); return; }
+  placeNew(list, false);
+}
+/* แตะของตกแต่ง → หาที่ว่างบนต้นแล้ววางให้อัตโนมัติ */
+function tapAdd(k) {
+  const c = CAT[k];
+  if ((k === 'star-gold' || k === 'star-glow') && !state.items.some(i => i.top)) {
+    const it = addItem(k, CX, TOP_Y - 10, 1.7); it.top = true; return;
+  }
+  const tk = taken(), gap = c.cat === 'light' ? 34 : 56;
+  const p = spread(1, gap, tk)[0] || spread(1, 32, tk)[0] || randomTreePoint();
+  const rot = c.cat === 'bow' || c.cat === 'more' ? rnd(-12, 12) : 0;
+  const it = addItem(k, p[0], p[1], c.cat === 'ball' ? rnd(.8, 1) * c.s0 : c.s0);
+  if (rot) { it.r = rot; setItemTf(it); }
+  toast('แตะของบนต้นไม้เพื่อย้าย / ปรับขนาดได้นะ');
+}
+function freeSlot(slots, kind) {
+  const others = state.items.filter(i => i.k === kind);
+  for (const s of slots) if (others.every(o => Math.hypot(o.x - s[0], o.y - s[1]) > 70)) return s;
+  const s = pick(slots); return [s[0] + rnd(-40, 40), s[1] + rnd(-30, 30)];
+}
+
+/* ---------- coordinate conversion ---------- */
+function toSvg(e) {
+  const pt = stage.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const p = pt.matrixTransform(stage.getScreenCTM().inverse());
+  return [p.x, p.y];
+}
+function overRect(e, el) { const r = el.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }
+
+/* ---------- stage interaction ---------- */
+const ptrs = new Map();
+let drag = null, pinch = null, stroke = null;
+stage.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  stage.setPointerCapture(e.pointerId);
+  const p = toSvg(e);
+  ptrs.set(e.pointerId, p);
+  if (drawMode) { if (ptrs.size === 1) { stroke = [p]; renderStroke(); } return; }
+  const g = e.target.closest && e.target.closest('.it');
+  if (ptrs.size === 1) {
+    if (g) {
+      const it = itemOf(+g.dataset.id);
+      if (selId !== it.id) select(it.id);
+      drag = { it, dx: it.x - p[0], dy: it.y - p[1], before: snap(), moved: false, sx: e.clientX, sy: e.clientY };
+    } else if (selId) select(null);
+  } else if (ptrs.size === 2 && selId) {
+    const [a, b] = [...ptrs.values()], it = itemOf(selId);
+    pinch = { it, d: Math.hypot(b[0] - a[0], b[1] - a[1]), ang: Math.atan2(b[1] - a[1], b[0] - a[0]), s: it.s, r: it.r, before: drag ? drag.before : snap() };
+    drag = null; $('#trash').classList.remove('show');
+  }
+});
+stage.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) return;
+  const p = toSvg(e); ptrs.set(e.pointerId, p);
+  if (drawMode && stroke) {
+    const last = stroke[stroke.length - 1];
+    if (Math.hypot(p[0] - last[0], p[1] - last[1]) > 7) { stroke.push(p); renderStroke(); }
+    return;
+  }
+  if (pinch && ptrs.size >= 2) {
+    const [a, b] = [...ptrs.values()];
+    const d = Math.hypot(b[0] - a[0], b[1] - a[1]), ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    pinch.it.s = Math.min(4, Math.max(.3, pinch.s * d / pinch.d));
+    pinch.it.r = pinch.r + (ang - pinch.ang) * 180 / Math.PI;
+    pinch.moved = true;
+    setItemTf(pinch.it);
+    return;
+  }
+  if (drag) {
+    if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6) return;
+    if (!drag.moved) { drag.moved = true; $('#trash').classList.add('show'); }
+    drag.it.x = Math.min(W, Math.max(0, p[0] + drag.dx));
+    drag.it.y = Math.min(H, Math.max(0, p[1] + drag.dy));
+    delete drag.it.top;
+    setItemTf(drag.it);
+    $('#trash').classList.toggle('hot', overRect(e, $('#trash')));
+  }
+});
+function endPtr(e) {
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.delete(e.pointerId);
+  if (drawMode && stroke) { if (!ptrs.size) finishStroke(); return; }
+  if (pinch) { if (ptrs.size < 2) { if (pinch.moved) commit(pinch.before); pinch = null; } return; }
+  if (drag) {
+    const trash = $('#trash');
+    if (drag.moved) {
+      if (overRect(e, trash)) { commit(drag.before); removeItem(drag.it.id, false); sfx('trash'); }
+      else commit(drag.before);
+    }
+    trash.classList.remove('show', 'hot');
+    drag = null;
+  }
+}
+stage.addEventListener('pointerup', endPtr);
+stage.addEventListener('pointercancel', endPtr);
+function commit(before) { undoStack.push(before); if (undoStack.length > 60) undoStack.shift(); $('#undoBtn').disabled = false; }
+function removeItem(id, undoable = true) {
+  if (undoable) pushUndo();
+  state.items = state.items.filter(i => i.id !== id);
+  if (selId === id) select(null);
+  renderItems();
+}
+
+/* ---------- light string drawing ---------- */
+function renderStroke() {
+  if (!stroke) { $('#drawLayer').innerHTML = ''; return; }
+  const d = 'M' + stroke.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L');
+  $('#drawLayer').innerHTML = `<path d="${d}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round" opacity=".9"/>`;
+}
+function smooth(pts) {
+  if (pts.length < 3) return pts;
+  let out = pts;
+  for (let k = 0; k < 2; k++) {
+    const n = [out[0]];
+    for (let i = 0; i < out.length - 1; i++) {
+      const [a, b] = [out[i], out[i + 1]];
+      n.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]);
+    }
+    n.push(out[out.length - 1]); out = n;
+  }
+  return out;
+}
+function finishStroke() {
+  const pts = stroke; stroke = null; renderStroke();
+  let len = 0; for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  if (len < 40) { toast('ลากนิ้วยาวขึ้นอีกนิดเพื่อวาดสายไฟ ✨'); return; }
+  const sm = smooth(pts);
+  const cx = sm.reduce((a, p) => a + p[0], 0) / sm.length, cy = sm.reduce((a, p) => a + p[1], 0) / sm.length;
+  pushUndo();
+  insertItem({ id: nextId++, k: 'string', pal: lightPal, x: cx, y: cy, s: 1, r: 0, pts: sm.map(p => [p[0] - cx, p[1] - cy]) });
+  renderItems(); sfx('pop'); hideHint();
+}
+
+/* ---------- toolbar ---------- */
+$('#toolbar').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const it = itemOf(selId); if (!it) return;
+  const a = b.dataset.a;
+  if (a === 'ok') { select(null); return; }
+  if (a === 'edit') { showCat(it.k === 'text' ? 'text' : 'me'); return; }
+  if (a === 'del') { removeItem(it.id); sfx('trash'); return; }
+  pushUndo();
+  if (a === 'bigger') it.s = Math.min(4, it.s * 1.18);
+  if (a === 'smaller') it.s = Math.max(.3, it.s / 1.18);
+  if (a === 'rotl') it.r -= 15;
+  if (a === 'rotr') it.r += 15;
+  if (a === 'flip') it.f = -(it.f || 1);
+  if (a === 'front') { state.items = state.items.filter(i => i !== it).concat(it); renderItems(); return; }
+  if (a === 'dup') {
+    const c = JSON.parse(JSON.stringify(it)); c.id = nextId++; c.x = Math.min(W - 20, c.x + 36); c.y = Math.min(H - 20, c.y + 28); delete c.top;
+    state.items.push(c); renderItems(); select(c.id); sfx('pop'); return;
+  }
+  setItemTf(it); sfx('tick');
+});
+
+/* ---------- build side panels ---------- */
+function thumbSVG(inner, pv) { return `<svg viewBox="${-pv} ${-pv} ${pv * 2} ${pv * 2}" xmlns="${NS}">${inner}</svg>`; }
+function buildPanels() {
+  $('#trees').innerHTML = TREES.map(t => `<button class="tree-opt" data-k="${t.k}"><svg viewBox="80 120 640 870"><use href="#tree-${t.k}"/></svg><small>${t.name}</small></button>`).join('');
+  $('#trees').onclick = e => { const b = e.target.closest('.tree-opt'); if (!b || b.dataset.k === state.tree) return; pushUndo(); state.tree = b.dataset.k; renderAll(); sfx('tick'); };
+  $('#bgs').innerHTML = BGS.map(b => `<button class="bg-opt" data-k="${b.k}" title="${b.name}" aria-label="${b.name}" style="background:${b.sw}"></button>`).join('');
+  $('#bgs').onclick = e => { const b = e.target.closest('.bg-opt'); if (!b || b.dataset.k === state.bg) return; pushUndo(); state.bg = b.dataset.k; renderAll(); sfx('tick'); };
+  $('#tabs').innerHTML = CATS.map(c => `<button class="tab" data-k="${c.k}"><span class="e">${c.e}</span>${c.name}</button>`).join('');
+  $('#tabs2').innerHTML = CATS2.map(c => `<button class="tab big" data-k="${c.k}"><span class="e">${c.e}</span>${c.name}</button>`).join('');
+  $('#tabs').onclick = $('#tabs2').onclick = e => { const b = e.target.closest('.tab'); if (b) showCat(b.dataset.k); };
+  showCat('star');
+}
+function showCat(k) {
+  curCat = k;
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  if (drawMode && k !== 'light') setDraw(false);
+  const sel = selId && itemOf(selId);
+  if (k === 'text') return showText(sel && sel.k === 'text' ? sel : null);
+  if (k === 'me') return showMe(sel && sel.k === 'avatar' ? sel : null);
+  const items = Object.values(CAT).filter(c => c.cat === k);
+  let h = '';
+  if (k === 'light') {
+    h += `<button class="tool ${drawMode ? 'on' : ''}" id="drawBtn">${drawMode ? '✋ หยุดวาดสายไฟ' : '✍️ วาดสายไฟบนต้นไม้'}</button>`;
+    h += `<p class="note" style="margin-top:1vmin">เลือกโทนสีไฟ แล้วกด "วาดสายไฟ" จากนั้นใช้นิ้วลากพาดไปบนต้นไม้ได้เลย</p>`;
+    h += `<div class="pals">${PALETTES.map(p => `<button class="pal ${p.k === lightPal ? 'on' : ''}" data-k="${p.k}" title="${p.name}" aria-label="ไฟโทน${p.name}">${p.c.slice(0, 4).map(c => `<i style="background:${c};box-shadow:0 0 6px ${c}"></i>`).join('')}</button>`).join('')}</div>`;
+    h += `<button class="fill" id="fillBtn" style="margin-top:1.2vmin">✨ พาดสายไฟทั่วต้นอัตโนมัติ</button>`;
+    h += `<h3>หลอดไฟทีละดวง (แตะแล้ววางให้เอง)</h3>`;
+  } else {
+    h += `<button class="fill" id="fillBtn">✨ เติม${CATS.find(c => c.k === k).name}ทั่วต้นอัตโนมัติ</button>`;
+    h += `<p class="note">👆 แตะทีละชิ้น ระบบจะหาที่ว่างบนต้นแล้ววางให้อัตโนมัติ · หรือลากไปวางตรงที่ชอบ</p>`;
+  }
+  h += `<div class="items">${items.map(c => `<button class="item ${c.dark ? 'dark' : ''}" data-k="${c.k}" aria-label="${c.k}">${thumbSVG(c.svg, c.pv)}</button>`).join('')}</div>`;
+  if (k === 'star') h += `<p class="note" style="margin-top:1.4vmin">💡 แตะดาวทองดวงแรก จะไปอยู่บนยอดต้นให้เอง</p>`;
+  $('#tabBody').innerHTML = h;
+  $('#tabBody').scrollTop = 0;
+  const fb = $('#fillBtn'); if (fb) fb.onclick = () => autoFill(k);
+  if (k === 'light') {
+    $('#drawBtn').onclick = () => setDraw(!drawMode);
+    $('.pals').onclick = e => { const b = e.target.closest('.pal'); if (!b) return; lightPal = b.dataset.k; document.querySelectorAll('.pal').forEach(x => x.classList.toggle('on', x === b)); if (!drawMode) setDraw(true); };
+  }
+}
+function setDraw(on) {
+  drawMode = on; stage.classList.toggle('drawing', on);
+  if (on) { select(null); showHint('✍️ ลากนิ้วบนต้นไม้เพื่อพาดสายไฟ', true); } else hideHint();
+  const b = $('#drawBtn'); if (curCat === 'light' && b) { b.classList.toggle('on', on); b.textContent = on ? '✋ หยุดวาดสายไฟ' : '✍️ วาดสายไฟบนต้นไม้'; }
+}
+
+/* ---------- text tab ---------- */
+let editMark = null; // id of item that already got an undo step for the current edit
+function editTarget(kind) {
+  const it = selId && itemOf(selId);
+  if (!it || it.k !== kind) return null;
+  if (editMark !== it.id) { pushUndo(); editMark = it.id; }
+  return it;
+}
+function syncEditing() {
+  const el = $('#editing'); if (!el) return;
+  const it = selId && itemOf(selId);
+  const kind = curCat === 'text' ? 'text' : 'avatar';
+  el.classList.toggle('show', !!(it && it.k === kind));
+  const ab = $('#addBtn');
+  if (ab) ab.textContent = curCat === 'text' ? (it && it.k === 'text' ? '➕ เพิ่มเป็นข้อความใหม่อีกอัน' : '➕ วางข้อความบนภาพ') : (it && it.k === 'avatar' ? '➕ เพิ่มเพื่อนอีกคน' : '➕ เพิ่มตัวฉันลงในภาพ');
+}
+function styleThumb(st) {
+  const t = { txt: 'Aa', font: tcur.font, color: tcur.color, style: st };
+  return `<svg viewBox="-80 -42 160 84" xmlns="${NS}">${textInner(t)}</svg>`;
+}
+function showText(sel) {
+  if (sel) tcur = { ...sel.t };
+  const h = `
+    <div class="editing" id="editing"><span>✏️ กำลังแก้ข้อความที่เลือกอยู่ (เปลี่ยนแล้วเห็นผลทันที)</span><button id="doneEdit">เสร็จ</button></div>
+    <h3>พิมพ์ข้อความของคุณ (สูงสุด 3 บรรทัด)</h3>
+    <textarea id="txtIn" rows="2" maxlength="60" placeholder="เช่น ชื่อคุณ / คำอวยพร…" autocomplete="off">${esc(tcur.txt)}</textarea>
+    <h3>หรือแตะคำอวยพรสำเร็จรูป</h3>
+    <div class="chips" id="chips">${PHRASES.map((p, i) => `<button class="chip" data-i="${i}">${esc(p)}</button>`).join('')}</div>
+    <h3>ฟอนต์</h3>
+    <div class="fonts" id="fontsRow">${FONTS.map(f => `<button class="fontb ${f.f === tcur.font ? 'on' : ''}" data-f="${f.f}" style="font-family:'${f.f}',Mitr;font-weight:${f.w}">สวัสดี<small>${f.n}</small></button>`).join('')}</div>
+    <h3>สี</h3>
+    <div class="colors" id="colorsRow">${TCOLORS.map(c => `<button class="sw ${c === tcur.color ? 'on' : ''}" data-c="${c}" style="background:${c}" aria-label="สี ${c}"></button>`).join('')}</div>
+    <h3>สไตล์</h3>
+    <div class="styles" id="stylesRow"></div>
+    <p class="note" style="margin-top:1vmin">วางแล้วลากย้ายบนภาพได้ · ใช้ 2 นิ้วย่อขยาย/หมุน · กด ✏️ ที่แถบด้านล่างเพื่อแก้ไข</p>
+    <div class="sticky"><button class="addbtn" id="addBtn">➕ วางข้อความบนภาพ</button></div>`;
+  $('#tabBody').innerHTML = h;
+  $('#tabBody').scrollTop = 0;
+  renderStyles(); syncEditing();
+  const ta = $('#txtIn');
+  ta.addEventListener('input', () => {
+    let v = ta.value.split('\n'); if (v.length > 3) { v = v.slice(0, 3); ta.value = v.join('\n'); }
+    setT({ txt: ta.value });
+  });
+  $('#chips').onclick = e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    const p = PHRASES[+b.dataset.i]; ta.value = p;
+    if (selId && itemOf(selId)?.k === 'text') setT({ txt: p }); else { tcur.txt = p; addText(); }
+  };
+  $('#fontsRow').onclick = e => { const b = e.target.closest('.fontb'); if (b) setT({ font: b.dataset.f }); };
+  $('#colorsRow').onclick = e => { const b = e.target.closest('.sw'); if (b) setT({ color: b.dataset.c }); };
+  $('#stylesRow').onclick = e => { const b = e.target.closest('.styleb'); if (b) setT({ style: b.dataset.s }); };
+  $('#addBtn').onclick = addText;
+  $('#doneEdit').onclick = () => select(null);
+}
+function renderStyles() {
+  const r = $('#stylesRow'); if (!r) return;
+  r.innerHTML = TSTYLES.map(([k, n]) => `<button class="styleb ${k === tcur.style ? 'on' : ''}" data-s="${k}">${styleThumb(k)}<small>${n}</small></button>`).join('');
+  document.querySelectorAll('.fontb').forEach(b => b.classList.toggle('on', b.dataset.f === tcur.font));
+  document.querySelectorAll('#colorsRow .sw').forEach(b => b.classList.toggle('on', b.dataset.c === tcur.color));
+}
+async function setT(patch) {
+  Object.assign(tcur, patch);
+  if (patch.font) await loadFont(fontOf(tcur));
+  if (!('txt' in patch) || Object.keys(patch).length > 1) renderStyles();
+  const it = editTarget('text');
+  if (it) { it.t = { ...tcur }; renderOne(it); }
+}
+async function addText() {
+  if (!tcur.txt.trim()) { toast('พิมพ์ข้อความก่อนนะ ✏️ หรือแตะคำอวยพรด้านล่าง'); $('#txtIn')?.focus(); return; }
+  await loadFont(fontOf(tcur));
+  pushUndo();
+  const [x, y] = freeSlot([[400, 62], [400, 975], [150, 250], [650, 250], [400, 520]], 'text');
+  const it = { id: nextId++, k: 'text', x, y, s: .9, r: 0, t: { ...tcur } };
+  insertItem(it); renderItems(); popIn(it); sfx('pop'); hideHint();
+  select(it.id); editMark = it.id; syncEditing();
+  showHint('ลากข้อความไปวางตรงที่ชอบได้เลย 👆');
+}
+
+/* ---------- avatar tab ---------- */
+function showMe(sel) {
+  if (sel) acur = { ...AV_DEFAULT, ...sel.a };
+  const sc = $('#tabBody').scrollTop;
+  const opt = g => `<h3>${g.n}</h3><div class="opts" data-g="${g.k}">${g.o.map(([v, n]) => `<button class="opt ${acur[g.k] === v ? 'on' : ''}" data-v="${v}">${avThumb({ ...acur, [g.k]: v }, g.crop)}<small>${n}</small></button>`).join('')}</div>`;
+  const chips = (key, list, label) => `<h3>${label}</h3><div class="colors" data-c="${key}">${list.map((c, i) => `<button class="sw ${acur[key] === i ? 'on' : ''}" data-i="${i}" style="background:${c}" aria-label="${label} ${i + 1}"></button>`).join('')}</div>`;
+  const h = `
+    <div class="editing" id="editing"><span>🧑‍🎄 กำลังแต่งตัวละครที่เลือกอยู่ (เปลี่ยนแล้วเห็นผลทันที)</span><button id="doneEdit">เสร็จ</button></div>
+    <div class="avtop"><svg id="avPrev" viewBox="${CROPS.full}" xmlns="${NS}">${avatarSVG(acur)}</svg>
+      <div class="avside"><button id="avRand">🎲 สุ่ม</button><button id="avBlush">${acur.blush ? '😊 แก้มแดง' : '🙂 ไม่มีแก้ม'}</button><button id="avReset">↺ เริ่มใหม่</button></div></div>
+    <p class="note" style="margin-top:1vmin">แต่งให้เหมือนตัวคุณ แล้วกดเพิ่มลงในภาพ ไปยืนถ่ายรูปคู่กับต้นคริสต์มาส 📸 · เพิ่มเพื่อนได้หลายคน</p>
+    ${chips('skin', SKINS, 'สีผิว')}
+    ${opt(AV_OPTS[0])}
+    ${chips('hc', HAIRC, 'สีผม')}
+    ${AV_OPTS.slice(1, 6).map(opt).join('')}
+    ${acur.outfit === 'santa' ? '' : chips('top', TOPC, 'สีเสื้อ')}
+    ${AV_OPTS.slice(6).map(opt).join('')}
+    <div class="sticky"><button class="addbtn" id="addBtn">➕ เพิ่มตัวฉันลงในภาพ</button></div>`;
+  $('#tabBody').innerHTML = h;
+  $('#tabBody').scrollTop = sel === undefined ? sc : 0;
+  syncEditing();
+  $('#tabBody').querySelectorAll('.opts').forEach(r => r.onclick = e => { const b = e.target.closest('.opt'); if (b) setA({ [r.dataset.g]: b.dataset.v }); });
+  $('#tabBody').querySelectorAll('.colors').forEach(r => r.onclick = e => { const b = e.target.closest('.sw'); if (b) setA({ [r.dataset.c]: +b.dataset.i }); });
+  $('#avRand').onclick = () => { const r = {}; AV_OPTS.forEach(g => r[g.k] = pick(g.o)[0]); r.skin = Math.floor(rnd(0, SKINS.length)); r.hc = Math.floor(rnd(0, HAIRC.length)); r.top = Math.floor(rnd(0, TOPC.length)); r.blush = Math.random() < .7; if (Math.random() < .5) r.glass = 'none'; setA(r); sfx('tick'); };
+  $('#avBlush').onclick = () => setA({ blush: !acur.blush });
+  $('#avReset').onclick = () => setA({ ...AV_DEFAULT });
+  $('#addBtn').onclick = addAvatar;
+  $('#doneEdit').onclick = () => select(null);
+}
+function setA(patch) {
+  Object.assign(acur, patch);
+  const it = editTarget('avatar');
+  if (it) { it.a = { ...acur }; renderOne(it); }
+  showMe(undefined);
+}
+function addAvatar() {
+  pushUndo();
+  const [x, y] = freeSlot([[140, 755], [660, 755], [250, 800], [550, 800], [400, 820]], 'avatar');
+  const it = { id: nextId++, k: 'avatar', x, y, s: 1.32, r: 0, f: x > CX ? -1 : 1, a: { ...acur } };
+  insertItem(it); renderItems(); popIn(it); sfx('save'); hideHint();
+  select(it.id); editMark = it.id; syncEditing();
+  showHint('ลากตัวละครไปยืนตรงที่ชอบ แล้วกด 📸 ถ่ายรูป');
+}
+
+/* ---------- palette drag & drop ---------- */
+const ghost = $('#ghost');
+let pd = null;
+$('#tabBody').addEventListener('pointerdown', e => {
+  const b = e.target.closest('.item'); if (!b) return;
+  e.preventDefault();
+  b.setPointerCapture(e.pointerId);
+  const c = CAT[b.dataset.k];
+  const scale = stage.getBoundingClientRect().width / W;
+  const size = c.pv * 2 * c.s0 * scale;
+  pd = { k: c.k, el: b, sx: e.clientX, sy: e.clientY, moved: false, size, id: e.pointerId };
+  ghost.style.width = ghost.style.height = size + 'px';
+  ghost.innerHTML = thumbSVG(c.svg, c.pv);
+});
+$('#tabBody').addEventListener('pointermove', e => {
+  if (!pd || e.pointerId !== pd.id) return;
+  if (!pd.moved && Math.hypot(e.clientX - pd.sx, e.clientY - pd.sy) > 10) { pd.moved = true; if (drawMode) setDraw(false); }
+  if (pd.moved) ghost.style.transform = `translate(${e.clientX - pd.size / 2}px,${e.clientY - pd.size / 2}px) scale(1.05)`;
+});
+function endPd(e) {
+  if (!pd || e.pointerId !== pd.id) return;
+  ghost.style.transform = 'translate(-9999px,0)';
+  if (e.type === 'pointerup') {
+    if (pd.moved) { if (overRect(e, stage)) { const [x, y] = toSvg(e); addItem(pd.k, x, y); } }
+    else { if (drawMode) setDraw(false); tapAdd(pd.k); }
+  }
+  pd = null;
+}
+$('#tabBody').addEventListener('pointerup', endPd);
+$('#tabBody').addEventListener('pointercancel', endPd);
+
+/* ---------- hints & toast ---------- */
+let hintTimer;
+function showHint(t, sticky) { const h = $('#hint'); h.textContent = t; h.classList.remove('hide'); clearTimeout(hintTimer); if (!sticky) hintTimer = setTimeout(hideHint, 4000); }
+function hideHint() { if (drawMode) return; $('#hint').classList.add('hide'); }
+let toastTimer, toastShown = {};
+function toast(t, again) { if (toastShown[t] && !again) return; toastShown[t] = 1; const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2800); }
+
+/* ---------- sound ---------- */
+let actx;
+function sfx(type) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    const f = { pop: [880, 1320], tick: [660, 700], trash: [300, 140], undo: [520, 380], save: [784, 1568] }[type] || [600, 600];
+    o.type = type === 'trash' ? 'triangle' : 'sine';
+    o.frequency.setValueAtTime(f[0], t); o.frequency.exponentialRampToValueAtTime(f[1], t + .12);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + (type === 'save' ? .5 : .18));
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .5);
+    if (type === 'save') [1046, 1318, 1568].forEach((fr, i) => { const o2 = actx.createOscillator(), g2 = actx.createGain(); o2.frequency.value = fr; g2.gain.setValueAtTime(.12, t + .1 * i); g2.gain.exponentialRampToValueAtTime(.001, t + .1 * i + .4); o2.connect(g2).connect(actx.destination); o2.start(t + .1 * i); o2.stop(t + .1 * i + .45); });
+  } catch (_) {}
+}
+
+/* ---------- fonts ---------- */
+const loadFont = F => (document.fonts ? document.fonts.load(fontStr(F), 'สวัสดีAa').catch(() => {}) : Promise.resolve());
+
+/* ---------- export (photo) ---------- */
+let lastPNG = null, lastBlob = null;
+async function svgLayer(withBase, items, sc) {
+  const clone = stage.cloneNode(true);
+  clone.removeAttribute('class'); clone.removeAttribute('style');
+  clone.setAttribute('width', W * sc); clone.setAttribute('height', H * sc);
+  clone.querySelector('#selRing').remove(); clone.querySelector('#drawLayer').remove();
+  if (!withBase) { clone.querySelector('#bgLayer').innerHTML = ''; clone.querySelector('#treeLayer').innerHTML = ''; }
+  clone.querySelector('#itemLayer').innerHTML = items.map(itemMarkup).join('');
+  if (!state.lit) clone.querySelectorAll('.glow').forEach(g => g.remove());
+  clone.querySelectorAll('.glow').forEach(g => { g.removeAttribute('style'); g.setAttribute('opacity', '.6'); });
+  const xml = new XMLSerializer().serializeToString(clone);
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+  await img.decode();
+  return img;
+}
+async function renderPNG() {
+  select(null);
+  const sc = CONFIG.exportScale, footer = 160;
+  await Promise.all(FONTS.filter(F => state.items.some(i => i.k === 'text' && i.t.font === F.f)).map(loadFont));
+  const cv = document.createElement('canvas'); cv.width = W * sc; cv.height = H * sc + footer * sc / 2;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#fff8ec'; ctx.fillRect(0, 0, cv.width, cv.height);
+  // draw layers in order: svg chunks, with text drawn on canvas (keeps the real web font)
+  let chunk = [], base = true;
+  const flush = async () => { if (!chunk.length && !base) return; ctx.drawImage(await svgLayer(base, chunk, sc), 0, 0, W * sc, H * sc); chunk = []; base = false; };
+  for (const it of state.items) {
+    if (it.k === 'text') { await flush(); drawTextCanvas(ctx, it, sc); }
+    else chunk.push(it);
+  }
+  await flush();
+  // footer
+  const fy = H * sc, fh = cv.height - fy, u = sc / 2;
+  const grd = ctx.createLinearGradient(0, fy, 0, cv.height); grd.addColorStop(0, '#d62839'); grd.addColorStop(1, '#a11d2b');
+  ctx.fillStyle = grd; ctx.fillRect(0, fy, cv.width, fh);
+  ctx.fillStyle = '#f4c542'; ctx.fillRect(0, fy, cv.width, 6 * u);
+  ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
+  ctx.font = `${44 * u}px Sriracha, Mitr, sans-serif`; ctx.textAlign = 'left';
+  ctx.fillText('OH My Tree! ต้นนี้ต้องจึ้ง 🎄', 40 * u, fy + fh * .42);
+  ctx.font = `${26 * u}px Mitr, sans-serif`; ctx.fillStyle = '#ffe7a8';
+  ctx.fillText('Merry Christmas & Happy New Year', 40 * u, fy + fh * .76);
+  ctx.textAlign = 'right'; ctx.font = `${30 * u}px Mitr, sans-serif`; ctx.fillStyle = '#fff';
+  ctx.fillText(new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'long', year: 'numeric' }), cv.width - 40 * u, fy + fh * .5);
+  return cv;
+}
+function flash() {
+  const f = document.createElement('div');
+  Object.assign(f.style, { position: 'fixed', inset: 0, background: '#fff', zIndex: 300, pointerEvents: 'none' });
+  document.body.appendChild(f);
+  f.animate([{ opacity: .95 }, { opacity: 0 }], { duration: 450 }).onfinish = () => f.remove();
+}
+async function save() {
+  const btn = $('#saveBtn'); btn.disabled = true;
+  try {
+    if (drawMode) setDraw(false);
+    flash();
+    const cv = await renderPNG();
+    lastPNG = cv.toDataURL('image/png');
+    lastBlob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    $('#resultImg').src = lastPNG;
+    $('#result').classList.add('show');
+    sfx('save'); burst();
+    addToGallery(cv);
+    makeQR(cv);
+  } catch (err) {
+    console.error(err); toast('บันทึกภาพไม่สำเร็จ ลองใหม่อีกครั้งนะ', true);
+  } finally { btn.disabled = false; }
+}
+/* QR: upload the photo to this artifact's storage, then show a QR of its link */
+let assetsNS = null;
+const assetsP = (async () => { try { assetsNS = await window.claude?.use?.('assets'); } catch (_) { assetsNS = null; } return assetsNS; })();
+const withTimeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(undefined), ms))]);
+let qrSeq = 0;
+/* returns a public https link to the photo: Claude artifact storage when opened on claude.ai, else Cloudinary */
+async function uploadPhoto(blob) {
+  if (window.claude) {
+    const ns = await withTimeout(assetsP, 8000);
+    if (ns) { const res = await ns.upload(blob); return new URL(res.url, location.href).href; }
+  }
+  const c = CONFIG.cloudinary || {};
+  if (!c.cloudName || !c.uploadPreset) throw new Error('Cloudinary not configured');
+  const fd = new FormData();
+  fd.append('file', blob, 'ohmytree.jpg');
+  fd.append('upload_preset', c.uploadPreset);
+  if (c.folder) fd.append('folder', c.folder);
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 30000);
+  try {
+    const r = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(c.cloudName)}/image/upload`, { method: 'POST', body: fd, signal: ctl.signal });
+    const j = await r.json();
+    if (!r.ok || !j.secure_url) throw new Error((j.error && j.error.message) || 'upload failed ' + r.status);
+    return j.secure_url;
+  } finally { clearTimeout(t); }
+}
+async function makeQR(cv) {
+  const my = ++qrSeq, box = $('#qrBox'), note = $('#qrNote');
+  box.innerHTML = '<div class="qrwait">⏳ กำลังสร้าง QR Code…</div>';
+  note.textContent = '📱 สแกนด้วยกล้องมือถือเพื่อเก็บภาพ';
+  try {
+    if (typeof qrcode !== 'function') throw new Error('QR library not loaded');
+    const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .9));
+    const url = await uploadPhoto(blob);
+    if (my !== qrSeq) return;
+    const q = qrcode(0, 'M'); q.addData(url); q.make();
+    box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+    note.textContent = '📱 เปิดกล้องมือถือสแกน → เปิดรูป → กดค้างที่รูปเพื่อบันทึก';
+  } catch (e) {
+    if (my !== qrSeq) return;
+    console.warn('QR unavailable', e);
+    box.innerHTML = '<div class="qrwait">😅 ตอนนี้สร้าง QR ไม่ได้</div>';
+    note.textContent = 'ถ่ายรูปหน้าจอนี้ด้วยมือถือเก็บไว้แทนนะ 📱';
+  }
+}
+let dl = null;
+try { window.claude?.use?.('downloads').then(d => { dl = d; }).catch(() => {}); } catch (_) {}
+async function download() {
+  if (!lastPNG) return;
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  const name = `OhMyTree_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.png`;
+  if (dl && lastBlob) {
+    try { await dl.save({ filename: name, data: lastBlob }); toast('ดาวน์โหลดภาพแล้ว 🎉', true); }
+    catch (e) { toast(e && e.code === 'declined' ? 'ยกเลิกการดาวน์โหลด' : 'ดาวน์โหลดไม่ได้ในหน้านี้ ถ่ายรูปหน้าจอเก็บไว้แทนนะ 📱', true); }
+    return;
+  }
+  const a = document.createElement('a');
+  a.download = name; a.href = lastPNG; document.body.appendChild(a); a.click(); a.remove();
+  toast('ถ้าไฟล์ไม่ขึ้น ให้ถ่ายรูปหน้าจอนี้เก็บไว้แทนนะ 📱', true);
+}
+
+/* ---------- gallery (localStorage in this device) ---------- */
+const GKEY = 'ohmytree-gallery';
+function getGallery() { try { return JSON.parse(localStorage.getItem(GKEY)) || []; } catch (_) { return []; } }
+function addToGallery(cv) {
+  const t = document.createElement('canvas'); t.width = 400; t.height = Math.round(400 * cv.height / cv.width);
+  t.getContext('2d').drawImage(cv, 0, 0, t.width, t.height);
+  const g = getGallery(); g.unshift(t.toDataURL('image/jpeg', .78));
+  while (g.length > CONFIG.galleryMax) g.pop();
+  for (;;) { try { localStorage.setItem(GKEY, JSON.stringify(g)); break; } catch (_) { if (!g.length) break; g.pop(); } }
+}
+function showGallery() {
+  const g = getGallery();
+  $('#galGrid').innerHTML = g.length ? g.map(s => `<img src="${s}" alt="">`).join('') : '<div class="empty">ยังไม่มีผลงาน มาตกแต่งต้นแรกกันเลย 🎄</div>';
+  $('#gallery').classList.add('show');
+}
+
+/* ---------- confetti burst on save ---------- */
+function burst() {
+  const cols = ['#d62839', '#f4c542', '#1f7a3a', '#fff', '#3fa9ff', '#ff6ec7'];
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement('div');
+    const size = rnd(8, 18);
+    Object.assign(s.style, { position: 'fixed', left: '50%', top: '40%', width: size + 'px', height: size * .6 + 'px', background: cols[i % cols.length], zIndex: 150, borderRadius: '2px', pointerEvents: 'none' });
+    document.body.appendChild(s);
+    const a = rnd(0, Math.PI * 2), v = rnd(200, 600);
+    s.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 }, { transform: `translate(${Math.cos(a) * v}px,${Math.sin(a) * v + 300}px) rotate(${rnd(-720, 720)}deg)`, opacity: 0 }], { duration: rnd(1000, 1800), easing: 'cubic-bezier(.1,.6,.3,1)' }).onfinish = () => s.remove();
+  }
+}
+
+/* ---------- snow ---------- */
+const sc = $('#snow'), sctx = sc.getContext('2d');
+let flakes = [];
+function sizeSnow() { sc.width = innerWidth; sc.height = innerHeight; flakes = Array.from({ length: Math.round(innerWidth / 14) }, () => ({ x: rnd(0, innerWidth), y: rnd(0, innerHeight), r: rnd(1, 3.6), v: rnd(.4, 1.4), w: rnd(0, 6) })); }
+function snowLoop(t) {
+  sctx.clearRect(0, 0, sc.width, sc.height);
+  if (snowOn) {
+    sctx.fillStyle = 'rgba(255,255,255,.85)'; sctx.beginPath();
+    for (const f of flakes) {
+      f.y += f.v; f.x += Math.sin(t / 1400 + f.w) * .4;
+      if (f.y > sc.height + 5) { f.y = -5; f.x = rnd(0, sc.width); }
+      sctx.moveTo(f.x, f.y); sctx.arc(f.x, f.y, f.r, 0, 6.283);
+    }
+    sctx.fill();
+  }
+  requestAnimationFrame(snowLoop);
+}
+
+/* ---------- layout fit ---------- */
+function fit() {
+  const r = $('#stageWrap').getBoundingClientRect();
+  const h = Math.min(r.height, r.width / .8);
+  stage.style.height = h + 'px'; stage.style.width = h * .8 + 'px';
+  updateSel();
+}
+
+/* ---------- reset / attract / idle ---------- */
+function resetAll() {
+  state = freshState(); undoStack = []; selId = null; editMark = null; $('#undoBtn').disabled = true;
+  if (drawMode) setDraw(false);
+  tcur = { txt: '', font: 'Sriracha', color: '#d62839', style: 'outline' }; acur = { ...AV_DEFAULT };
+  toastShown = {}; renderAll(); showCat('star');
+  showHint('แตะของตกแต่ง แล้วระบบจะวางบนต้นให้เอง 👉');
+}
+function confirmBox(title, text, yes, onYes) {
+  $('#cfTitle').textContent = title; $('#cfText').textContent = text; $('#cfYes').textContent = yes;
+  $('#confirm').classList.add('show');
+  $('#cfYes').onclick = () => { $('#confirm').classList.remove('show'); onYes(); };
+}
+$('#cfNo').onclick = () => $('#confirm').classList.remove('show');
+
+let lastAct = Date.now(), idleTick = null;
+function activity() {
+  lastAct = Date.now();
+  if (idleTick) { clearInterval(idleTick); idleTick = null; $('#idle').classList.remove('show'); }
+}
+['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, activity, true));
+setInterval(() => {
+  if (!CONFIG.idleSeconds || idleTick || $('#attract').classList.contains('show')) return;
+  if (Date.now() - lastAct > CONFIG.idleSeconds * 1000) {
+    if (!state.items.length && !$('#result').classList.contains('show')) { goAttract(); return; }
+    let n = CONFIG.idleCountdown; $('#idleCount').textContent = n; $('#idle').classList.add('show');
+    idleTick = setInterval(() => { n--; $('#idleCount').textContent = n; if (n <= 0) { clearInterval(idleTick); idleTick = null; $('#idle').classList.remove('show'); goAttract(); } }, 1000);
+  }
+}, 1000);
+function goAttract() {
+  document.querySelectorAll('.overlay').forEach(o => o.classList.remove('show'));
+  resetAll(); $('#attract').classList.add('show');
+}
+
+/* ---------- wire up ---------- */
+$('#attract').addEventListener('click', () => { $('#attract').classList.remove('show'); fit(); sfx('save'); });
+$('#undoBtn').onclick = undo;
+$('#autoBtn').onclick = autoDecorate;
+$('#clearBtn').onclick = () => { if (!state.items.length) return; confirmBox('ล้างทั้งหมด?', 'ของตกแต่ง ข้อความ และตัวละครบนภาพจะหายไป (กดย้อนกลับได้)', 'ใช่ ล้างเลย', () => { pushUndo(); state.items = []; select(null); renderItems(); sfx('trash'); }); };
+$('#saveBtn').onclick = save;
+$('#dlBtn').onclick = download;
+$('#backBtn').onclick = () => $('#result').classList.remove('show');
+$('#newBtn').onclick = goAttract;
+$('#galBtn').onclick = showGallery;
+$('#galClose').onclick = () => $('#gallery').classList.remove('show');
+$('#galClear').onclick = () => confirmBox('ลบแกลเลอรีทั้งหมด?', 'ภาพผลงานที่เก็บไว้ในเครื่องนี้จะถูกลบ', 'ลบเลย', () => { try { localStorage.removeItem(GKEY); } catch (_) {} showGallery(); });
+$('#litBtn').onclick = () => { state.lit = !state.lit; stage.classList.toggle('lit', state.lit); $('#litBtn').classList.toggle('on', state.lit); sfx('tick'); };
+$('#snowBtn').onclick = () => { snowOn = !snowOn; $('#snowBtn').classList.toggle('on', snowOn); };
+$('#soundBtn').onclick = () => { soundOn = !soundOn; $('#soundBtn').textContent = soundOn ? '🔊' : '🔇'; };
+$('#fsBtn').onclick = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.(); };
+addEventListener('keydown', e => {
+  if (/^(TEXTAREA|INPUT)$/.test(document.activeElement?.tagName)) return;
+  if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); undo(); }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && selId) removeItem(selId);
+});
+addEventListener('contextmenu', e => { if (e.target.tagName !== 'TEXTAREA') e.preventDefault(); });
+addEventListener('resize', () => { fit(); sizeSnow(); });
+document.addEventListener('gesturestart', e => e.preventDefault());
+
+/* ---------- init ---------- */
+defs.innerHTML = defsHTML + TREES.map(treeMarkup).join('');
+glowIds.clear();
+LIGHT_COLORS.concat(...PALETTES.map(p => p.c)).forEach(glowId);
+$('#attractArt').innerHTML = `<svg viewBox="-95 -170 190 320" xmlns="${NS}">${avatarSVG({ ...AV_DEFAULT, pose: 'wave' })}</svg><svg viewBox="90 80 620 900" xmlns="${NS}"><use href="#tree-classic"/></svg><svg viewBox="-95 -170 190 320" xmlns="${NS}" style="transform:scaleX(-1)">${avatarSVG({ ...AV_DEFAULT, hair: 'twin', hc: 1, skin: 2, hat: 'antler', outfit: 'tree', top: 1, pose: 'peace', eyes: 'sparkle', mouth: 'grin' })}</svg>`;
+function start(d) {
+  state = d && d.state ? d.state : freshState();
+  nextId = Math.max(1, d && d.nextId || 1, ...state.items.map(i => i.id + 1));
+  buildPanels();
+  renderAll();
+  if (d && d.state) $('#attract').classList.remove('show');
+  fit(); sizeSnow(); requestAnimationFrame(snowLoop);
+  Promise.all(FONTS.map(loadFont)).then(() => { renderItems(); if (curCat === 'text') renderStyles(); });
+  if (document.fonts) document.fonts.ready.then(fit);
+}
+window.claude?.hot?.snapshot?.(() => ({ state, nextId }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
