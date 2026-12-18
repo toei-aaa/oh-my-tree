@@ -276,6 +276,7 @@ textarea:focus{border-color:var(--red);outline:none}
 <div id="app">
   <header>
     <div class="logo"><h1>OH My Tree<b>!</b></h1><span>ต้นนี้ต้องจึ้ง ✨ แต่งต้นไม้ · พิมพ์ข้อความ · สร้างตัวคุณมาถ่ายรูป</span></div>
+    <button class="hbtn" id="homeBtn" aria-label="กลับหน้าหลัก">🏠 หน้าหลัก</button>
     <button class="hbtn" id="undoBtn" disabled>↶ ย้อนกลับ</button>
     <button class="hbtn" id="clearBtn">🧹 ล้าง</button>
     <button class="hbtn icon" id="galBtn" title="แกลเลอรี" aria-label="แกลเลอรี">🖼️</button>
@@ -1771,6 +1772,10 @@ $('#dlBtn').onclick = download;
 $('#backBtn').onclick = () => $('#result').classList.remove('show');
 $('#newBtn').onclick = goAttract;
 $('#galBtn').onclick = showGallery;
+$('#homeBtn').onclick = () => {
+  if (!state.items.length) { goAttract(); return; }
+  confirmBox('กลับหน้าหลัก?', 'ต้นไม้ที่แต่งไว้ยังไม่ได้ถ่ายรูป จะหายไปนะ', 'กลับหน้าหลัก', goAttract);
+};
 $('#galClose').onclick = () => $('#gallery').classList.remove('show');
 $('#galClear').onclick = () => confirmBox('ลบแกลเลอรีทั้งหมด?', 'ภาพผลงานที่เก็บไว้ในเครื่องนี้จะถูกลบ', 'ลบเลย', () => { try { localStorage.removeItem(GKEY); } catch (_) {} showGallery(); renderWall(); });
 $('#litBtn').onclick = () => { state.lit = !state.lit; stage.classList.toggle('lit', state.lit); $('#litBtn').classList.toggle('on', state.lit); sfx('tick'); };
