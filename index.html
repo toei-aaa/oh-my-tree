@@ -415,8 +415,10 @@ const CONFIG = {
   cloudinary: {
     cloudName: 'yl2gzbew', // เช่น 'my-cloud'  (Dashboard > Cloud name)
     uploadPreset: 'ohmytree', // ชื่อ Upload preset แบบ Unsigned เช่น 'ohmytree'
-    folder: 'ohmytree'   // โฟลเดอร์ที่เก็บรูปใน Cloudinary
-  }
+    folder: 'ohmytree',  // โฟลเดอร์ที่เก็บรูปใน Cloudinary
+    tag: 'ohmytree'      // แท็กสำหรับรวมรูปจากทุกเครื่องมาโชว์หน้าแรก (ต้องเปิด Resource list ใน Cloudinary — ดู README)
+  },
+  wallRefreshSeconds: 45 // หน้าแรกดึงรูปใหม่จากเครื่องอื่นทุกกี่วินาที
 };
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -1516,11 +1518,18 @@ async function uploadPhoto(blob) {
   fd.append('file', blob, 'ohmytree.jpg');
   fd.append('upload_preset', c.uploadPreset);
   if (c.folder) fd.append('folder', c.folder);
+  if (c.tag) {
+    fd.append('tags', c.tag);   // ให้หน้าแรกของทุกเครื่องดึงรายการรูปได้
+    const ce = v => String(v).replace(/[|=\\]/g, m => '\\' + m);
+    const names = state.items.filter(i => i.k === 'avatar').map(i => avName(i.a)).filter(Boolean).join(' & ');
+    if (names) fd.append('context', 'names=' + ce(names));
+  }
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 30000);
   try {
     const r = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(c.cloudName)}/image/upload`, { method: 'POST', body: fd, signal: ctl.signal });
     const j = await r.json();
     if (!r.ok || !j.secure_url) throw new Error((j.error && j.error.message) || 'upload failed ' + r.status);
+    markUploaded(j.public_id);
     return j.secure_url;
   } finally { clearTimeout(t); }
 }
@@ -1566,7 +1575,7 @@ function getGallery() {
   try { return (JSON.parse(localStorage.getItem(GKEY)) || []).map(e => typeof e === 'string' ? { s: e } : e).filter(e => e && e.s); }
   catch (_) { return []; }
 }
-let wallFresh = false;
+let fresh = null; // ต้นที่เพิ่งบันทึกบนเครื่องนี้ { t, pid }
 function addToGallery(cv) {
   const t = document.createElement('canvas'); t.width = 360; t.height = Math.round(360 * cv.height / cv.width);
   t.getContext('2d').drawImage(cv, 0, 0, t.width, t.height);
@@ -1576,8 +1585,41 @@ function addToGallery(cv) {
   g.unshift({ s: t.toDataURL('image/jpeg', .75), t: Date.now(), n: names, no });
   while (g.length > CONFIG.galleryMax) g.pop();
   for (;;) { try { localStorage.setItem(GKEY, JSON.stringify(g)); break; } catch (_) { if (!g.length) break; g.pop(); } }
-  wallFresh = true;
+  fresh = { t: g[0] && g[0].t };
 }
+function markUploaded(pid) { // จำ public_id ไว้ จะได้ไม่โชว์รูปเดียวกันซ้ำสองใบ
+  if (!pid || !fresh) return;
+  fresh.pid = pid;
+  const g = getGallery(), e = g.find(x => x.t === fresh.t);
+  if (e) { e.pid = pid; try { localStorage.setItem(GKEY, JSON.stringify(g)); } catch (_) {} }
+}
+/* รูปจากทุกเครื่อง: Cloudinary resource list ตามแท็ก */
+let remote = [], remoteKey = '';
+async function loadRemote() {
+  const c = CONFIG.cloudinary || {};
+  if (!c.cloudName || !c.tag) return false;
+  try {
+    const base = `https://res.cloudinary.com/${encodeURIComponent(c.cloudName)}/image`;
+    const r = await fetch(`${base}/list/${encodeURIComponent(c.tag)}.json?t=${Math.floor(Date.now() / 30000)}`, { cache: 'no-store' });
+    if (!r.ok) return false;
+    const j = await r.json();
+    const list = (j.resources || []).map(x => {
+      const cx = (x.context && (x.context.custom || x.context)) || {};
+      return { s: `${base}/upload/c_fill,w_360,h_486,g_north,q_auto,f_auto/v${x.version}/${x.public_id}.${x.format}`,
+        t: Date.parse(x.created_at) || 0, n: cx.names || '', pid: x.public_id };
+    }).sort((a, b) => b.t - a.t);
+    const key = list.map(e => e.pid).join();
+    if (key === remoteKey) return false;
+    remote = list; remoteKey = key; return true;
+  } catch (_) { return false; }
+}
+function wallEntries() {
+  const ids = new Set(remote.map(e => e.pid));
+  return remote.concat(getGallery().filter(e => !(e.pid && ids.has(e.pid)))).sort((a, b) => (b.t || 0) - (a.t || 0));
+}
+setInterval(async () => {
+  if ($('#attract').classList.contains('show') && !document.hidden && await loadRemote()) renderWall();
+}, (CONFIG.wallRefreshSeconds || 45) * 1000);
 function showGallery() {
   const g = getGallery();
   $('#galGrid').innerHTML = g.length ? g.map(e => `<img src="${e.s}" alt="">`).join('') : '<div class="empty">ยังไม่มีผลงาน มาตกแต่งต้นแรกกันเลย 🎄</div>';
@@ -1585,7 +1627,7 @@ function showGallery() {
 }
 /* หน้าแรก: วางรูปทุกต้นกระจายแบบโพลารอยด์ ตำแหน่งคงที่ตามลำดับรูป (ไม่กระโดดทุกครั้งที่โหลด) */
 function renderWall() {
-  const all = getGallery(), g = all.slice(0, CONFIG.wallMax), wall = $('#wall');
+  const all = wallEntries(), g = all.slice(0, CONFIG.wallMax), wall = $('#wall');
   $('#attract').classList.toggle('has', g.length > 0);
   $('#wallCount').textContent = all.length ? `🎄 มีต้นคริสต์มาสจึ้ง ๆ แล้ว ${all.length} ต้น · ต้นต่อไปเป็นของคุณ!` : '';
   $('#wallNew').innerHTML = '';
@@ -1597,17 +1639,19 @@ function renderWall() {
   const w = Math.min(cw * 1.2, (ch * 1.2) / 1.38, Wd * .19);
   const cells = [...Array(cols * rows).keys()], sr = seeded(97 + cols * 31 + rows);
   for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(sr() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
+  let newIdx = -1;
   const html = g.map((e, i) => {
     const k = n - 1 - i, c = cells[k], rr = seeded(k * 7919 + 13); rr();
     let x = (c % cols + .5) * cw + (rr() - .5) * cw * .5, y = (Math.floor(c / cols) + .5) * ch + (rr() - .5) * ch * .45;
     const rot = (rr() - .5) * 26, d = 5 + rr() * 6, dl = -rr() * 10, tr = (rr() - .5) * 14;
-    const cap = e.n || `ต้นที่ ${e.no || k + 1}`;
-    const isNew = i === 0 && wallFresh;
+    const cap = e.n || `ต้นที่ ${all.length - i}`;
+    const isNew = !!fresh && ((fresh.pid && e.pid === fresh.pid) || (e.t === fresh.t && !e.s.startsWith('http')));
+    if (isNew) newIdx = i;
     let cwid = w;
     if (isNew) { cwid = Math.min(Wd * .16, Hd * .44 / 1.38); x = Wd - cwid * .68; y = Hd - cwid * 1.38 * .6; } // ต้นล่าสุด: ใหญ่ขึ้น มุมขวาล่าง ไม่โดนป๊อปอัปบัง
-    return `<figure class="pc${isNew ? ' new' : ''}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${cwid.toFixed(0)}px;--r:${rot.toFixed(1)}deg;--tr:${tr.toFixed(1)}deg;--d:${d.toFixed(1)}s;--dl:${dl.toFixed(1)}s;--fs:${Math.max(11, cwid * .085).toFixed(0)}px;z-index:${n - i}"><img src="${e.s}" alt=""><figcaption>${esc(cap)}</figcaption></figure>`;
+    return `<figure class="pc${isNew ? ' new' : ''}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${cwid.toFixed(0)}px;--r:${rot.toFixed(1)}deg;--tr:${tr.toFixed(1)}deg;--d:${d.toFixed(1)}s;--dl:${dl.toFixed(1)}s;--fs:${Math.max(11, cwid * .085).toFixed(0)}px;z-index:${n - i}"><img src="${e.s}" alt="" loading="lazy" decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`;
   });
-  if (wallFresh) $('#wallNew').innerHTML = html.shift(); // ต้นล่าสุดลอยอยู่เหนือป๊อปอัป
+  if (newIdx >= 0) $('#wallNew').innerHTML = html.splice(newIdx, 1)[0]; // ต้นล่าสุดลอยอยู่เหนือป๊อปอัป
   wall.innerHTML = html.join('');
 }
 
@@ -1681,11 +1725,12 @@ setInterval(() => {
 }, 1000);
 function goAttract() {
   document.querySelectorAll('.overlay').forEach(o => o.classList.remove('show'));
-  resetAll(); renderWall(); wallFresh = false; $('#attract').classList.add('show');
+  resetAll(); renderWall(); $('#attract').classList.add('show');
+  loadRemote().then(ch => { if (ch) renderWall(); });
 }
 
 /* ---------- wire up ---------- */
-$('#attract').addEventListener('click', () => { $('#attract').classList.remove('show'); fit(); sfx('save'); });
+$('#attract').addEventListener('click', () => { fresh = null; $('#attract').classList.remove('show'); fit(); sfx('save'); });
 $('#undoBtn').onclick = undo;
 $('#autoBtn').onclick = autoDecorate;
 $('#clearBtn').onclick = () => { if (!state.items.length) return; confirmBox('ล้างทั้งหมด?', 'ของตกแต่ง ข้อความ และตัวละครบนภาพจะหายไป (กดย้อนกลับได้)', 'ใช่ ล้างเลย', () => { pushUndo(); state.items = []; select(null); renderItems(); sfx('trash'); }); };
@@ -1720,6 +1765,7 @@ function start(d) {
   buildPanels();
   renderAll();
   renderWall();
+  loadRemote().then(ch => { if (ch) renderWall(); });
   if (d && d.state) $('#attract').classList.remove('show');
   fit(); sizeSnow(); requestAnimationFrame(snowLoop);
   Promise.all(FONTS.map(loadFont)).then(() => { renderItems(); if (curCat === 'text') renderStyles(); });
