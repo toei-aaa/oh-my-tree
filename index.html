@@ -143,6 +143,10 @@ textarea:focus{border-color:var(--red);outline:none}
 .chips{display:flex;flex-wrap:wrap;gap:.8vmin}
 .chip{padding:.9vmin 1.6vmin;border-radius:999px;background:#f2ede4;font-size:clamp(13px,1.8vmin,22px);min-height:44px;box-shadow:inset 0 0 0 .25vmin #e0d4c2}
 .chip:active{transform:scale(.95)}
+.card.nt{width:min(760px,92vw)}
+.card.nt .nameIn{text-align:center;font-size:clamp(20px,3.6vmin,44px)}
+.card.nt .chips{justify-content:center}
+.pc figcaption .by{display:block;font-family:Mitr,sans-serif;font-size:.72em;line-height:1.3;margin-top:-.3em;padding-bottom:.35em;color:#9a7b5e;overflow:hidden;text-overflow:ellipsis}
 .fonts{display:grid;grid-template-columns:repeat(3,1fr);gap:.8vmin}
 .fontb{padding:1vmin .4vmin;border-radius:1.2vmin;background:#f2ede4;font-size:clamp(16px,2.5vmin,30px);min-height:44px;line-height:1.2}
 .fontb small{display:block;font-family:Mitr,sans-serif;font-size:clamp(10px,1.3vmin,15px);color:#8a7060}
@@ -356,6 +360,19 @@ textarea:focus{border-color:var(--red);outline:none}
         <button class="btn" id="backBtn">✏️ ตกแต่งต่อ</button>
       </div>
       <button class="btn red" id="newBtn">🎄 เสร็จแล้ว · เริ่มใหม่ให้คนถัดไป</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="nameTree">
+  <div class="card nt">
+    <h2>🎄 ตั้งชื่อต้นไม้ของคุณ</h2>
+    <p>ชื่อนี้จะอยู่บนรูป และโชว์บนกำแพงหน้าแรกให้ทุกคนเห็น ✨</p>
+    <input id="ntIn" class="nameIn" type="text" maxlength="24" placeholder="เช่น ต้นจึ้งของแก๊งเรา" enterkeyhint="done" autocomplete="off">
+    <div class="chips" id="ntChips"></div>
+    <div class="row">
+      <button class="btn" id="ntSkip">ข้าม ไม่ตั้งชื่อ</button>
+      <button class="btn red" id="ntGo">📸 ถ่ายรูปเลย!</button>
     </div>
   </div>
 </div>
@@ -1465,9 +1482,10 @@ async function renderPNG() {
   ctx.fillStyle = '#f4c542'; ctx.fillRect(0, fy, cv.width, 6 * u);
   ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
   ctx.font = `${44 * u}px Sriracha, Mitr, sans-serif`; ctx.textAlign = 'left';
-  ctx.fillText('OH My Tree! ต้นนี้ต้องจึ้ง 🎄', 40 * u, fy + fh * .42);
+  const fMax = cv.width - 420 * u;
+  ctx.fillText(treeName ? `🎄 ${treeName}` : 'OH My Tree! ต้นนี้ต้องจึ้ง 🎄', 40 * u, fy + fh * .42, fMax);
   ctx.font = `${26 * u}px Mitr, sans-serif`; ctx.fillStyle = '#ffe7a8';
-  ctx.fillText('Merry Christmas & Happy New Year', 40 * u, fy + fh * .76);
+  ctx.fillText(treeName ? 'OH My Tree! ต้นนี้ต้องจึ้ง · Merry Christmas' : 'Merry Christmas & Happy New Year', 40 * u, fy + fh * .76, fMax);
   ctx.textAlign = 'right'; ctx.font = `${30 * u}px Mitr, sans-serif`; ctx.fillStyle = '#fff';
   ctx.fillText(new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'long', year: 'numeric' }), cv.width - 40 * u, fy + fh * .5);
   return cv;
@@ -1516,7 +1534,8 @@ async function uploadPhoto(blob) {
     fd.append('tags', c.tag);   // ให้หน้าแรกของทุกเครื่องดึงรายการรูปได้
     const ce = v => String(v).replace(/[|=\\]/g, m => '\\' + m);
     const names = state.items.filter(i => i.k === 'avatar').map(i => avName(i.a)).filter(Boolean).join(' & ');
-    if (names) fd.append('context', 'names=' + ce(names));
+    const cx = [names && 'names=' + ce(names), treeName && 'tree=' + ce(treeName)].filter(Boolean).join('|');
+    if (cx) fd.append('context', cx);
   }
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 30000);
   try {
@@ -1576,7 +1595,7 @@ function addToGallery(cv) {
   const g = getGallery();
   const names = state.items.filter(i => i.k === 'avatar').map(i => avName(i.a)).filter(Boolean).join(' & ');
   const no = Math.max(g.length, ...g.map(e => e.no || 0)) + 1;
-  g.unshift({ s: t.toDataURL('image/jpeg', .75), t: Date.now(), n: names, no });
+  g.unshift({ s: t.toDataURL('image/jpeg', .75), t: Date.now(), n: names, tn: treeName, no });
   while (g.length > CONFIG.galleryMax) g.pop();
   for (;;) { try { localStorage.setItem(GKEY, JSON.stringify(g)); break; } catch (_) { if (!g.length) break; g.pop(); } }
   fresh = { t: g[0] && g[0].t };
@@ -1600,7 +1619,7 @@ async function loadRemote() {
     const list = (j.resources || []).map(x => {
       const cx = (x.context && (x.context.custom || x.context)) || {};
       return { s: `${base}/upload/c_fill,w_360,h_486,g_north,q_auto,f_auto/v${x.version}/${x.public_id}.${x.format}`,
-        t: Date.parse(x.created_at) || 0, n: cx.names || '', pid: x.public_id };
+        t: Date.parse(x.created_at) || 0, n: cx.names || '', tn: cx.tree || '', pid: x.public_id };
     }).sort((a, b) => b.t - a.t);
     const key = list.map(e => e.pid).join();
     if (key === remoteKey) return false;
@@ -1637,12 +1656,12 @@ function renderWall() {
     const k = n - 1 - i, c = cells[k], rr = seeded(k * 7919 + 13); rr();
     let x = (c % cols + .5) * cw + (rr() - .5) * cw * .5, y = (Math.floor(c / cols) + .5) * ch + (rr() - .5) * ch * .45;
     const rot = (rr() - .5) * 26, d = 5 + rr() * 6, dl = -rr() * 10, tr = (rr() - .5) * 14;
-    const cap = e.n || `ต้นที่ ${all.length - i}`;
+    const cap = esc(e.tn || e.n || `ต้นที่ ${all.length - i}`) + (e.tn && e.n ? `<span class="by">โดย ${esc(e.n)}</span>` : '');
     const isNew = !!fresh && ((fresh.pid && e.pid === fresh.pid) || (e.t === fresh.t && !e.s.startsWith('http')));
     if (isNew) newIdx = i;
     let cwid = w;
     if (isNew) { cwid = Math.min(Wd * .16, Hd * .44 / 1.38); x = Wd - cwid * .68; y = Hd - cwid * 1.38 * .6; } // ต้นล่าสุด: ใหญ่ขึ้น มุมขวาล่าง ไม่โดนป๊อปอัปบัง
-    return `<figure class="pc${isNew ? ' new' : ''}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${cwid.toFixed(0)}px;--r:${rot.toFixed(1)}deg;--tr:${tr.toFixed(1)}deg;--d:${d.toFixed(1)}s;--dl:${dl.toFixed(1)}s;--fs:${Math.max(11, cwid * .085).toFixed(0)}px;z-index:${n - i}"><img src="${e.s}" alt="" loading="lazy" decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`;
+    return `<figure class="pc${isNew ? ' new' : ''}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${cwid.toFixed(0)}px;--r:${rot.toFixed(1)}deg;--tr:${tr.toFixed(1)}deg;--d:${d.toFixed(1)}s;--dl:${dl.toFixed(1)}s;--fs:${Math.max(11, cwid * .085).toFixed(0)}px;z-index:${n - i}"><img src="${e.s}" alt="" loading="lazy" decoding="async"><figcaption>${cap}</figcaption></figure>`;
   });
   if (newIdx >= 0) $('#wallNew').innerHTML = html.splice(newIdx, 1)[0]; // ต้นล่าสุดลอยอยู่เหนือป๊อปอัป
   wall.innerHTML = html.join('');
@@ -1688,7 +1707,27 @@ function fit() {
 }
 
 /* ---------- reset / attract / idle ---------- */
+let treeName = '';
+const TREE_IDEAS = ['ต้นจึ้งมาก', 'ต้นปังปุริเย่', 'ต้นวิบวับ', 'ต้นหิมะหวาน', 'ต้นนี้ของแม่', 'ต้นแก๊งเรา', 'ต้นสายมู', 'ต้นละมุน', 'ต้นเรืองแสง', 'ต้นซานต้ารัก', 'ต้นเปิดวาร์ป', 'ต้นนี้ใจฟู'];
+function askTreeName() {
+  if (drawMode) setDraw(false);
+  const inp = $('#ntIn'); inp.value = treeName;
+  const ideas = TREE_IDEAS.slice().sort(() => Math.random() - .5).slice(0, 5);
+  $('#ntChips').innerHTML = ideas.map(t => `<button class="chip">${esc(t)}</button>`).join('');
+  $('#ntChips').querySelectorAll('.chip').forEach(b => b.onclick = () => { inp.value = b.textContent; sfx('pop'); });
+  $('#nameTree').classList.add('show');
+  setTimeout(() => inp.focus(), 150);
+}
+function goShoot(name) {
+  treeName = String(name || '').trim().slice(0, 24);
+  $('#ntIn').blur(); $('#nameTree').classList.remove('show');
+  save();
+}
+$('#ntGo').onclick = () => goShoot($('#ntIn').value);
+$('#ntSkip').onclick = () => goShoot('');
+$('#ntIn').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); goShoot($('#ntIn').value); } });
 function resetAll() {
+  treeName = '';
   state = freshState(); undoStack = []; selId = null; editMark = null; $('#undoBtn').disabled = true;
   if (drawMode) setDraw(false);
   tcur = { txt: '', font: 'Sriracha', color: '#d62839', style: 'outline' }; acur = { ...AV_DEFAULT };
@@ -1727,7 +1766,7 @@ $('#attract').addEventListener('click', () => { fresh = null; $('#attract').clas
 $('#undoBtn').onclick = undo;
 $('#autoBtn').onclick = autoDecorate;
 $('#clearBtn').onclick = () => { if (!state.items.length) return; confirmBox('ล้างทั้งหมด?', 'ของตกแต่ง ข้อความ และตัวละครบนภาพจะหายไป (กดย้อนกลับได้)', 'ใช่ ล้างเลย', () => { pushUndo(); state.items = []; select(null); renderItems(); sfx('trash'); }); };
-$('#saveBtn').onclick = save;
+$('#saveBtn').onclick = askTreeName;
 $('#dlBtn').onclick = download;
 $('#backBtn').onclick = () => $('#result').classList.remove('show');
 $('#newBtn').onclick = goAttract;
