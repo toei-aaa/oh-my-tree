@@ -430,7 +430,8 @@ const CONFIG = {
     folder: 'ohmytree',  // โฟลเดอร์ที่เก็บรูปใน Cloudinary
     tag: 'ohmytree'      // แท็กสำหรับรวมรูปจากทุกเครื่องมาโชว์หน้าแรก (ต้องเปิด Resource list ใน Cloudinary — ดู README)
   },
-  wallRefreshSeconds: 45 // หน้าแรกดึงรูปใหม่จากเครื่องอื่นทุกกี่วินาที
+  wallRefreshSeconds: 45, // หน้าแรกดึงรูปใหม่จากเครื่องอื่นทุกกี่วินาที
+  wallTodayOnly: true     // หน้าแรกโชว์เฉพาะรูปของวันนี้ เริ่มใหม่ทุกวัน (false = โชว์ทุกวัน)
 };
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -1627,12 +1628,18 @@ async function loadRemote() {
     remote = list; remoteKey = key; return true;
   } catch (_) { return false; }
 }
-function wallEntries() {
-  const ids = new Set(remote.map(e => e.pid));
-  return remote.concat(getGallery().filter(e => !(e.pid && ids.has(e.pid)))).sort((a, b) => (b.t || 0) - (a.t || 0));
+const dayStart = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
+let wallDay = dayStart();
+function wallEntries() { // เฉพาะรูปของวันนี้ (เริ่มใหม่ทุกวันตอนเที่ยงคืน ตามเวลาเครื่อง)
+  const ids = new Set(remote.map(e => e.pid)), from = CONFIG.wallTodayOnly === false ? 0 : dayStart();
+  return remote.concat(getGallery().filter(e => !(e.pid && ids.has(e.pid))))
+    .filter(e => (e.t || 0) >= from).sort((a, b) => (b.t || 0) - (a.t || 0));
 }
 setInterval(async () => {
-  if ($('#attract').classList.contains('show') && !document.hidden && await loadRemote()) renderWall();
+  if (!$('#attract').classList.contains('show') || document.hidden) return;
+  const changed = await loadRemote(), newDay = dayStart() !== wallDay;
+  if (newDay) wallDay = dayStart();
+  if (changed || newDay) renderWall();
 }, (CONFIG.wallRefreshSeconds || 45) * 1000);
 function showGallery() {
   const g = getGallery();
