@@ -220,17 +220,17 @@ textarea:focus{border-color:var(--red);outline:none}
   font-size:calc(var(--fs) * 1.1);padding:.3em .8em;border-radius:999px;transform:rotate(12deg);box-shadow:0 .4vmin 1vmin rgba(0,0,0,.3)}
 @keyframes drift{from{transform:translate(-50%,-50%) rotate(var(--r)) translateY(-.7vmin)}to{transform:translate(-50%,-50%) rotate(calc(var(--r) + 1.6deg)) translateY(.7vmin)}}
 @keyframes dropin{from{transform:translate(-50%,-50%) rotate(calc(var(--r) - 30deg)) scale(2.4);opacity:0}to{transform:translate(-50%,-50%) rotate(var(--r)) scale(1);opacity:1}}
-#attract .vig{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 46% 52% at 50% 50%,rgba(4,20,12,.55),transparent 75%)}
+#attract .vig{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 30% 30% at 50% 50%,rgba(4,20,12,.35),transparent 80%)}
 /* ป๊อปอัปแตะเพื่อเริ่ม */
-#attract .pop{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2.6vmin;
-  padding:4vmin 6vmin;border-radius:4vmin;max-width:92vw;
-  background:rgba(10,38,24,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+#attract .pop{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2vmin;
+  padding:3vmin 5vmin;border-radius:4vmin;max-width:92vw;
+  background:rgba(10,38,24,.66);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
   box-shadow:0 0 0 .5vmin rgba(244,197,66,.75),0 0 0 1.4vmin rgba(255,255,255,.08),0 3vmin 8vmin rgba(0,0,0,.6);
   animation:popin .6s cubic-bezier(.2,1.4,.4,1)}
 @keyframes popin{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
 #attract.has .big{display:none}
-#attract .count{font-size:clamp(15px,2.6vmin,34px);color:#fff;background:rgba(214,40,57,.9);padding:1vmin 3vmin;border-radius:999px;font-weight:500}
-#attract .count:empty{display:none}
+#attract.has h1{font-size:clamp(36px,8vmin,110px)}
+#attract.has .sub{font-size:clamp(16px,3vmin,40px)}
 #attract h1{font-family:'Sriracha','Mitr',cursive;font-size:clamp(40px,11vmin,150px);margin:0;line-height:1;
   text-shadow:0 1vmin 0 var(--red-d),0 0 5vmin rgba(255,215,90,.6)}
 #attract h1 b{color:var(--gold)}
@@ -340,12 +340,6 @@ textarea:focus{border-color:var(--red);outline:none}
     <div class="big" id="attractArt"></div>
     <h1>OH My Tree<b>!</b></h1>
     <div class="sub">ต้นนี้ต้องจึ้ง ✨</div>
-    <div class="count" id="wallCount"></div>
-    <div class="steps">
-      <div><b>1</b>เลือกต้นไม้ & แตะของตกแต่ง</div>
-      <div><b>2</b>✏️ พิมพ์ข้อความของคุณ</div>
-      <div><b>3</b>🧑 สร้างตัวคุณ แล้ว 📸 ถ่ายรูป</div>
-    </div>
     <div class="tap">👆 แตะหน้าจอเพื่อเริ่ม</div>
   </div>
 </div>
@@ -1629,7 +1623,6 @@ function showGallery() {
 function renderWall() {
   const all = wallEntries(), g = all.slice(0, CONFIG.wallMax), wall = $('#wall');
   $('#attract').classList.toggle('has', g.length > 0);
-  $('#wallCount').textContent = all.length ? `🎄 มีต้นคริสต์มาสจึ้ง ๆ แล้ว ${all.length} ต้น · ต้นต่อไปเป็นของคุณ!` : '';
   $('#wallNew').innerHTML = '';
   if (!g.length) { wall.innerHTML = ''; return; }
   const Wd = innerWidth, Hd = innerHeight, n = g.length;
