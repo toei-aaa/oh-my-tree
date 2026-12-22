@@ -255,6 +255,14 @@ textarea:focus{border-color:var(--red);outline:none}
 .gal .empty{grid-column:1/-1;padding:6vmin;color:#8a7060;font-size:2.4vmin}
 #idleCount{font-size:clamp(50px,14vmin,180px);color:var(--red);font-weight:600;line-height:1}
 
+#zoomPop{position:fixed;top:10vmin;right:2vmin;z-index:250;display:none;align-items:center;gap:1vmin;background:rgba(20,12,8,.92);color:#fff;
+  padding:1.2vmin;border-radius:999px;box-shadow:0 1vmin 3vmin rgba(0,0,0,.5)}
+#zoomPop.show{display:flex}
+#zoomPop button{font-weight:700;min-width:56px;min-height:56px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:clamp(18px,2.8vmin,34px);padding:0 1.6vmin}
+#zoomPop button:active{transform:scale(.92)}
+#zoomPop button.sm{font-size:clamp(14px,2vmin,24px)}
+#zoomPop button.ok{background:var(--green)}
+#zoomVal{min-width:4.2em;text-align:center;font-size:clamp(16px,2.4vmin,30px);font-weight:600}
 #toast{position:fixed;left:50%;bottom:4vmin;transform:translate(-50%,200%);background:rgba(20,12,8,.9);color:#fff;padding:1.4vmin 3vmin;
   border-radius:999px;font-size:clamp(14px,2.2vmin,26px);z-index:200;transition:transform .25s;max-width:90vw;text-align:center}
 #toast.show{transform:translate(-50%,0)}
@@ -285,6 +293,7 @@ textarea:focus{border-color:var(--red);outline:none}
     <button class="hbtn" id="undoBtn" disabled>↶ ย้อนกลับ</button>
     <button class="hbtn" id="clearBtn">🧹 ล้าง</button>
     <button class="hbtn icon" id="galBtn" title="แกลเลอรี" aria-label="แกลเลอรี">🖼️</button>
+    <button class="hbtn icon" id="zoomBtn" title="ขนาดหน้าจอ" aria-label="ปรับขนาดหน้าจอ">🔍</button>
     <button class="hbtn icon" id="soundBtn" title="เสียง" aria-label="เปิดปิดเสียง">🔊</button>
     <button class="hbtn icon" id="fsBtn" title="เต็มจอ" aria-label="เต็มจอ">⛶</button>
     <button class="hbtn primary" id="saveBtn">📸 ถ่ายรูป / บันทึกภาพ</button>
@@ -413,6 +422,10 @@ textarea:focus{border-color:var(--red);outline:none}
   </div>
 </div>
 
+<div id="zoomPop" role="group" aria-label="ปรับขนาดหน้าจอ">
+  <button data-z="-1" aria-label="ย่อหน้าจอ">−</button><span id="zoomVal">100%</span><button data-z="1" aria-label="ขยายหน้าจอ">+</button>
+  <button class="sm" data-z="0">↺ ปกติ</button><button class="sm ok" data-z="x">✓ เสร็จ</button>
+</div>
 <div id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -1714,11 +1727,36 @@ function snowLoop(t) {
 /* ---------- layout fit ---------- */
 function fit() {
   stage.style.width = stage.style.height = '0px';
-  const r = $('#stageWrap').getBoundingClientRect();
+  const r0 = $('#stageWrap').getBoundingClientRect(), r = { width: r0.width / zoom, height: r0.height / zoom }; // ขนาดจริงก่อนซูม
   const h = Math.min(r.height, r.width / .8);
   stage.style.height = h + 'px'; stage.style.width = h * .8 + 'px';
   updateSel();
 }
+
+/* ---------- ขนาดหน้าจอ (ปุ่ม 🔍 ย่อ/ขยายทั้งหน้า ให้พอดีจอทีวี · จำค่าไว้ในเครื่อง) ---------- */
+const ZKEY = 'ohmytree-zoom';
+let zoom = 1, zoomT;
+try { zoom = Math.min(1.5, Math.max(.5, +localStorage.getItem(ZKEY) || 1)); } catch (_) {}
+function applyZoom() {
+  const app = $('#app');
+  app.style.zoom = zoom; app.style.height = `calc(100vh / ${zoom})`;
+  $('#zoomVal').textContent = Math.round(zoom * 100) + '%';
+  fit();
+}
+function setZoom(z) {
+  zoom = Math.round(Math.min(1.5, Math.max(.5, z)) * 10) / 10;
+  try { localStorage.setItem(ZKEY, zoom); } catch (_) {}
+  applyZoom();
+}
+const zoomAutoHide = () => { clearTimeout(zoomT); zoomT = setTimeout(() => $('#zoomPop').classList.remove('show'), 10000); };
+$('#zoomBtn').onclick = () => { $('#zoomPop').classList.toggle('show'); zoomAutoHide(); };
+$('#zoomPop').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  zoomAutoHide();
+  if (b.dataset.z === 'x') { $('#zoomPop').classList.remove('show'); return; }
+  setZoom(b.dataset.z === '0' ? 1 : zoom + b.dataset.z * .1); sfx('tick');
+};
+applyZoom();
 
 /* ---------- reset / attract / idle ---------- */
 let treeName = '';
