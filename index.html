@@ -22,7 +22,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d2a1c;color:var(--in
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-#app{height:100vh;display:grid;grid-template-rows:auto 1fr;
+#app{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);
   background:radial-gradient(120% 90% at 50% 0%,#1d5a3a 0%,#0d2a1c 60%,#071a10 100%)}
 
 /* ---------- header ---------- */
@@ -32,7 +32,7 @@ header{display:flex;align-items:center;gap:1.4vmin;padding:1.2vmin 2vmin;color:#
   color:#fff;text-shadow:0 .4vmin 0 var(--red-d),0 0 2vmin rgba(255,215,90,.55);white-space:nowrap}
 .logo h1 b{color:var(--gold)}
 .logo span{font-size:clamp(14px,2.4vmin,30px);color:#ffe7a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hbtn{display:flex;align-items:center;gap:.8vmin;padding:1.1vmin 2vmin;border-radius:999px;min-height:44px;
+.hbtn{flex:none;white-space:nowrap;display:flex;align-items:center;gap:.8vmin;padding:1.1vmin 2vmin;border-radius:999px;min-height:44px;
   background:rgba(255,255,255,.14);color:#fff;font-size:clamp(14px,2.1vmin,26px);
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);transition:transform .12s,background .2s}
 .hbtn:active{transform:scale(.94)}
@@ -42,7 +42,7 @@ header{display:flex;align-items:center;gap:1.4vmin;padding:1.2vmin 2vmin;color:#
 .hbtn.icon{padding:1.1vmin 1.5vmin}
 
 /* ---------- main layout ---------- */
-main{display:grid;grid-template-columns:minmax(190px,19vw) 1fr minmax(300px,33vw);gap:1.6vmin;padding:0 1.6vmin 1.6vmin;min-height:0}
+main{display:grid;grid-template-columns:minmax(170px,19vw) minmax(0,1fr) minmax(270px,33vw);gap:1.6vmin;padding:0 1.6vmin 1.6vmin;min-height:0}
 .panel{background:var(--panel);border-radius:var(--r);padding:1.6vmin;display:flex;flex-direction:column;gap:1.3vmin;min-height:0;min-width:0;
   box-shadow:0 1vmin 3vmin rgba(0,0,0,.35)}
 .panel h2{margin:0;font-size:clamp(15px,2.4vmin,30px);display:flex;align-items:center;gap:1vmin;color:var(--green-d)}
@@ -67,7 +67,7 @@ main{display:grid;grid-template-columns:minmax(190px,19vw) 1fr minmax(300px,33vw
 .tg.on{background:#ffe08a;box-shadow:inset 0 0 0 .3vmin #e0a800}
 
 /* ---------- stage ---------- */
-#stageWrap{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+#stageWrap{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;overflow:hidden}
 #stage{display:block;border-radius:var(--r);box-shadow:0 1.5vmin 4vmin rgba(0,0,0,.5),0 0 0 .6vmin rgba(255,255,255,.12);touch-action:none;background:#123}
 #stage .it{cursor:grab}
 #stage.drawing{cursor:crosshair}
@@ -259,6 +259,11 @@ textarea:focus{border-color:var(--red);outline:none}
   border-radius:999px;font-size:clamp(14px,2.2vmin,26px);z-index:200;transition:transform .25s;max-width:90vw;text-align:center}
 #toast.show{transform:translate(-50%,0)}
 
+@media (max-width:1400px){
+  .logo span{display:none}
+  header{gap:1vmin}
+  .hbtn{padding:1vmin 1.4vmin}
+}
 @media (orientation:portrait){
   main{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}
   #left{flex-direction:row;overflow-x:auto;align-items:flex-start}
@@ -1708,6 +1713,7 @@ function snowLoop(t) {
 
 /* ---------- layout fit ---------- */
 function fit() {
+  stage.style.width = stage.style.height = '0px';
   const r = $('#stageWrap').getBoundingClientRect();
   const h = Math.min(r.height, r.width / .8);
   stage.style.height = h + 'px'; stage.style.width = h * .8 + 'px';
