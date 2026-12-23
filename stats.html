@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>สถิติ OH My Tree!</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f6f1e7;--card:#fffdf8;--ink:#2b2a26;--mute:#6b675e;--line:#e4dccd;--bar:#1f7a3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Mitr,sans-serif;line-height:1.5}
+main{max-width:920px;margin:0 auto;padding:28px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+h1{font-size:26px;font-weight:600;margin:0}
+h2{font-size:18px;font-weight:500;margin:0 0 2px}
+p{margin:0;color:var(--mute);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.tile,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile b{display:block;font-size:36px;font-weight:600;line-height:1.2}
+.tile span{color:var(--mute);font-size:14px}
+.panel{margin-bottom:14px}
+.scroll{overflow-x:auto;padding-top:14px}
+.bars{display:flex;align-items:flex-end;border-bottom:1px solid #bdb5a5;height:200px;min-width:max-content}
+.col{flex:1 0 var(--cw,48px);height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+  background:none;border:0;padding:0 1px;font:inherit;color:inherit}
+button.col{cursor:pointer;border-radius:6px 6px 0 0}
+button.col:hover,button.col[aria-pressed=true]{background:#efe7d8}
+button.col:focus-visible,.act:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.col i{display:block;width:min(24px,70%);background:var(--bar);border-radius:4px 4px 0 0}
+.col em{font-style:normal;font-size:13px;margin-bottom:3px}
+.labs{display:flex;min-width:max-content}
+.labs span{flex:1 0 var(--cw,48px);text-align:center;font-size:12px;color:var(--mute);padding-top:4px;white-space:nowrap}
+.act{font:inherit;font-size:14px;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+th{color:var(--mute)}th:last-child,td:last-child{text-align:right}
+#msg:not(:empty){margin-top:14px;color:#a11d2b}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>สถิติ OH My Tree! 🎄</h1><p id="upd">กำลังโหลด…</p></header>
+  <p>นับจากต้นไม้ที่กดถ่ายรูปแล้ว รวมทุกเครื่อง (เวลาไทย)</p>
+  <p id="msg" role="status"></p>
+  <div id="out" hidden>
+    <div class="tiles">
+      <div class="tile"><span>วันนี้</span><b id="tToday"></b><span>ต้น</span></div>
+      <div class="tile"><span>รวมทั้งหมด</span><b id="tAll"></b><span>ต้น</span></div>
+      <div class="tile"><span>วันที่เล่นเยอะสุด</span><b id="tMax"></b><span id="tMaxDay"></span></div>
+    </div>
+    <section class="panel"><h2>จำนวนต้นไม้ต่อวัน</h2><p>แตะแท่งเพื่อดูรายชั่วโมงของวันนั้น</p>
+      <div class="scroll" id="dayScroll"><div class="bars" id="days"></div><div class="labs" id="dayLabs"></div></div></section>
+    <section class="panel"><h2 id="hTitle"></h2><p id="hSub"></p>
+      <div class="scroll" style="--cw:30px"><div class="bars" id="hours" style="height:150px"></div><div class="labs" id="hourLabs"></div></div></section>
+    <section class="panel"><h2>ตารางรายวัน</h2>
+      <table><thead><tr><th>วันที่</th><th>จำนวนต้น</th></tr></thead><tbody id="rows"></tbody></table></section>
+    <button class="act" id="csv">ดาวน์โหลดไฟล์ CSV (เปิดใน Excel)</button>
+  </div>
+</main>
+<script>
+const LIST = 'https://res.cloudinary.com/yl2gzbew/image/list/ohmytree.json', LIMIT = 1000;
+const $ = s => document.querySelector(s), DAY = 864e5, TZ = 7 * 36e5; // เวลาไทย UTC+7
+const keyOf = ms => new Date(ms + TZ).toISOString().slice(0, 10);
+const fmt = (k, o) => new Date(k + 'T00:00:00Z').toLocaleDateString('th-TH', { timeZone: 'UTC', ...o });
+const long = k => fmt(k, { weekday: 'long', day: 'numeric', month: 'long' });
+let data = {}, keys = [], sel = null;
+
+function bars(vals, tips, clickable) {
+  const max = Math.max(1, ...vals);
+  return vals.map((v, i) => {
+    const t = clickable ? 'button' : 'div', extra = clickable ? ` data-i="${i}" aria-pressed="${keys[i] === sel}" aria-label="${tips[i]}"` : '';
+    return `<${t} class="col" title="${tips[i]}"${extra}>${v ? `<em>${v}</em><i style="height:${v / max * 82}%"></i>` : ''}</${t}>`;
+  }).join('');
+}
+function draw() {
+  const today = keyOf(Date.now()), n = k => (data[k] || []).length;
+  const best = keys.reduce((a, k) => n(k) > n(a) ? k : a, keys[0]);
+  $('#tToday').textContent = n(today);
+  $('#tAll').textContent = keys.reduce((s, k) => s + n(k), 0).toLocaleString('th-TH');
+  $('#tMax').textContent = n(best); $('#tMaxDay').textContent = 'ต้น · ' + fmt(best, { day: 'numeric', month: 'short' });
+  $('#days').innerHTML = bars(keys.map(n), keys.map(k => `${long(k)}: ${n(k)} ต้น`), true);
+  $('#dayLabs').innerHTML = keys.map(k => `<span>${fmt(k, { day: 'numeric', month: 'short' })}</span>`).join('');
+  const h = Array(24).fill(0); (data[sel] || []).forEach(ms => h[new Date(ms + TZ).getUTCHours()]++);
+  $('#hTitle').textContent = 'รายชั่วโมง ' + long(sel);
+  const mx = Math.max(...h), top = h.map((v, i) => v === mx ? `${i}:00–${i + 1}:00` : '').filter(Boolean).join(' และ ');
+  $('#hSub').textContent = n(sel) ? `คนเล่นเยอะสุดช่วง ${top} น.` : 'วันนี้ยังไม่มีคนถ่ายรูป';
+  if (!n(sel) && sel !== today) $('#hSub').textContent = 'ไม่มีคนถ่ายรูปในวันนี้';
+  $('#hours').innerHTML = bars(h, h.map((v, i) => `${i}:00–${i + 1}:00 น.: ${v} ต้น`), false);
+  $('#hourLabs').innerHTML = h.map((_, i) => `<span>${i}</span>`).join('');
+  $('#rows').innerHTML = keys.slice().reverse().map(k => `<tr><td>${long(k)}</td><td>${n(k)}</td></tr>`).join('');
+}
+async function load() {
+  try {
+    const r = await fetch(LIST, { cache: 'no-store' });
+    if (!r.ok && r.status !== 404) throw new Error(r.status);
+    const list = r.ok ? (await r.json()).resources || [] : [];
+    data = {};
+    list.forEach(x => { const ms = Date.parse(x.created_at); if (ms) (data[keyOf(ms)] ||= []).push(ms); });
+    const today = keyOf(Date.now()), first = Object.keys(data).sort()[0] || today;
+    keys = []; for (let t = Date.parse(first); t <= Date.parse(today); t += DAY) keys.push(new Date(t).toISOString().slice(0, 10));
+    const firstLoad = !sel; if (firstLoad) sel = today;
+    $('#out').hidden = false; draw();
+    if (firstLoad) $('#dayScroll').scrollLeft = 1e6;
+    $('#upd').textContent = 'อัปเดต ' + new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+    $('#msg').textContent = list.length >= LIMIT ? 'รูปเกิน 1,000 ใบแล้ว วันเก่า ๆ อาจนับไม่ครบ' : '';
+  } catch (e) { $('#msg').textContent = 'โหลดข้อมูลจาก Cloudinary ไม่ได้ จะลองใหม่ใน 1 นาที'; }
+}
+$('#days').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; sel = keys[b.dataset.i]; const i = b.dataset.i; draw(); $(`#days [data-i="${i}"]`).focus(); };
+$('#csv').onclick = () => {
+  const csv = '\ufeffวันที่,จำนวนต้น\n' + keys.map(k => `${k},${(data[k] || []).length}`).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = `ohmytree-stats-${keyOf(Date.now())}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+load(); setInterval(load, 60000);
+</script>
+</body>
+</html>
