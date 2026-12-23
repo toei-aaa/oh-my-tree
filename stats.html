@@ -36,10 +36,15 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px;font-var
 th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
 th{color:var(--mute)}th:last-child,td:last-child{text-align:right}
 #msg:not(:empty){margin-top:14px;color:#a11d2b}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+nav a{display:flex;align-items:center;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:15px}
+nav a[aria-current]{background:var(--bar);border-color:var(--bar);color:#fff}
+nav a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
+  <nav><a href="https://toei-aaa.github.io/oh-my-tree/stats.html" aria-current="page">🎄 ต้นไม้</a><a href="https://toei-aaa.github.io/oh-my-home/stats.html">🏠 บ้าน</a><a href="https://toei-aaa.github.io/oh-my-card/stats.html">💌 การ์ด</a></nav>
   <header><h1>สถิติ OH My Tree! 🎄</h1><p id="upd">กำลังโหลด…</p></header>
   <p>นับจากต้นไม้ที่กดถ่ายรูปแล้ว รวมทุกเครื่อง (เวลาไทย)</p>
   <p id="msg" role="status"></p>
