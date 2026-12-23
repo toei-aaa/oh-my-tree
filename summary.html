@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>สถิติรวมทั้งสามเกม</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f6f1e7;--card:#fff;--ink:#2b2a26;--mute:#6b675e;--line:#e4dccd;--bar:#1f7a3a;--tree:#00b894;--home:#f47230;--card-c:#257de0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Mitr,sans-serif;line-height:1.5}
+main{max-width:920px;margin:0 auto;padding:28px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+h1{font-size:26px;font-weight:600;margin:0}
+h2{font-size:18px;font-weight:500;margin:0 0 2px}
+p{margin:0;color:var(--mute);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.tile,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile b{display:block;font-size:36px;font-weight:600;line-height:1.2}
+.tile span{color:var(--mute);font-size:14px}
+.panel{margin-bottom:14px}
+.scroll{overflow-x:auto;padding-top:14px}
+.bars{display:flex;align-items:flex-end;border-bottom:1px solid #bdb5a5;height:200px;min-width:max-content}
+.col{flex:1 0 var(--cw,48px);height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+  background:none;border:0;padding:0 1px;font:inherit;color:inherit}
+button.col{cursor:pointer;border-radius:6px 6px 0 0}
+button.col:hover,button.col[aria-pressed=true]{background:#efe7d8}
+button.col:focus-visible,.act:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.col i{display:block;width:min(24px,70%);margin-top:2px}
+.col em+i{border-radius:4px 4px 0 0;margin-top:0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:14px}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.col em{font-style:normal;font-size:13px;margin-bottom:3px}
+.labs{display:flex;min-width:max-content}
+.labs span{flex:1 0 var(--cw,48px);text-align:center;font-size:12px;color:var(--mute);padding-top:4px;white-space:nowrap}
+.act{font:inherit;font-size:14px;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+th{color:var(--mute)}th:not(:first-child),td:not(:first-child){text-align:right}td:last-child{font-weight:500}
+#msg:not(:empty){margin-top:14px;color:#a11d2b}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+nav a{display:flex;align-items:center;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:15px}
+nav a[aria-current]{background:var(--bar);border-color:var(--bar);color:#fff}
+nav a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="https://toei-aaa.github.io/oh-my-tree/summary.html" aria-current="page">📊 รวม</a><a href="https://toei-aaa.github.io/oh-my-tree/stats.html">🎄 ต้นไม้</a><a href="https://toei-aaa.github.io/oh-my-home/stats.html">🏠 บ้าน</a><a href="https://toei-aaa.github.io/oh-my-card/stats.html">💌 การ์ด</a></nav>
+  <header><h1>สถิติรวมทั้งสามเกม 📊</h1><p id="upd">กำลังโหลด…</p></header>
+  <p>นับจากผลงานที่กดถ่ายรูปแล้ว รวมทุกเครื่อง (เวลาไทย)</p>
+  <p id="msg" role="status"></p>
+  <div id="out" hidden>
+    <div class="tiles">
+      <div class="tile"><span>วันนี้</span><b id="tToday"></b><span>ผลงาน</span></div>
+      <div class="tile"><span>รวมทั้งหมด</span><b id="tAll"></b><span>ผลงาน</span></div>
+      <div class="tile"><span>วันที่เล่นเยอะสุด</span><b id="tMax"></b><span id="tMaxDay"></span></div>
+    </div>
+    <section class="panel"><h2>แยกตามเกม</h2>
+      <table><thead><tr><th>เกม</th><th>วันนี้</th><th>รวมทั้งหมด</th></tr></thead><tbody id="games"></tbody></table></section>
+    <section class="panel"><h2>จำนวนผลงานต่อวัน</h2><p>แตะแท่งเพื่อดูรายชั่วโมงของวันนั้น</p><div class="legend"></div>
+      <div class="scroll" id="dayScroll"><div class="bars" id="days"></div><div class="labs" id="dayLabs"></div></div></section>
+    <section class="panel"><h2 id="hTitle"></h2><p id="hSub"></p><div class="legend"></div>
+      <div class="scroll" style="--cw:30px"><div class="bars" id="hours" style="height:150px"></div><div class="labs" id="hourLabs"></div></div></section>
+    <section class="panel"><h2>ตารางรายวัน</h2>
+      <table><thead><tr><th>วันที่</th><th>ต้นไม้</th><th>บ้าน</th><th>การ์ด</th><th>รวม</th></tr></thead><tbody id="rows"></tbody></table></section>
+    <button class="act" id="csv">ดาวน์โหลดไฟล์ CSV (เปิดใน Excel)</button>
+  </div>
+</main>
+<script>
+const GAMES = [
+  { tag: 'ohmytree', name: 'ต้นไม้', color: 'var(--tree)' },
+  { tag: 'ohmyhome', name: 'บ้าน', color: 'var(--home)' },
+  { tag: 'ohmycard', name: 'การ์ด', color: 'var(--card-c)' }
+], LIMIT = 1000;
+const $ = s => document.querySelector(s), DAY = 864e5, TZ = 7 * 36e5; // เวลาไทย UTC+7
+const keyOf = ms => new Date(ms + TZ).toISOString().slice(0, 10);
+const fmt = (k, o) => new Date(k + 'T00:00:00Z').toLocaleDateString('th-TH', { timeZone: 'UTC', ...o });
+const long = k => fmt(k, { weekday: 'long', day: 'numeric', month: 'long' });
+const sum = a => a.reduce((x, y) => x + y, 0), NONE = [[], [], []];
+let data = {}, keys = [], sel = null; // data[วัน] = [เวลาต้นไม้[], เวลาบ้าน[], เวลาการ์ด[]]
+const counts = k => (data[k] || NONE).map(a => a.length), total = k => sum(counts(k));
+const keyBox = g => `<span class="key" style="background:${g.color}"></span>`;
+
+// rows: [[ต้นไม้, บ้าน, การ์ด], ...]
+function bars(rows, names, clickable) {
+  const max = Math.max(1, ...rows.map(sum));
+  return rows.map((r, i) => {
+    const tip = `${names[i]}: รวม ${sum(r)} (${GAMES.map((g, j) => `${g.name} ${r[j]}`).join(', ')})`;
+    const t = clickable ? 'button' : 'div', extra = clickable ? ` data-i="${i}" aria-pressed="${keys[i] === sel}" aria-label="${tip}"` : '';
+    const segs = GAMES.map((g, j) => r[j] ? `<i style="height:${r[j] / max * 80}%;background:${g.color}"></i>` : '').reverse().join('');
+    return `<${t} class="col" title="${tip}"${extra}>${sum(r) ? `<em>${sum(r)}</em>${segs}` : ''}</${t}>`;
+  }).join('');
+}
+function draw() {
+  const today = keyOf(Date.now()), best = keys.reduce((a, k) => total(k) > total(a) ? k : a, keys[0]);
+  $('#tToday').textContent = total(today);
+  $('#tAll').textContent = sum(keys.map(total)).toLocaleString('th-TH');
+  $('#tMax').textContent = total(best); $('#tMaxDay').textContent = 'ผลงาน · ' + fmt(best, { day: 'numeric', month: 'short' });
+  $('#games').innerHTML = GAMES.map((g, j) => `<tr><td>${keyBox(g)}${g.name}</td><td>${counts(today)[j]}</td><td>${sum(keys.map(k => counts(k)[j]))}</td></tr>`).join('');
+  $('#days').innerHTML = bars(keys.map(counts), keys.map(long), true);
+  $('#dayLabs').innerHTML = keys.map(k => `<span>${fmt(k, { day: 'numeric', month: 'short' })}</span>`).join('');
+  const h = Array.from({ length: 24 }, () => [0, 0, 0]);
+  (data[sel] || NONE).forEach((a, j) => a.forEach(ms => h[new Date(ms + TZ).getUTCHours()][j]++));
+  $('#hTitle').textContent = 'รายชั่วโมง ' + long(sel);
+  const mx = Math.max(...h.map(sum)), top = h.map((r, i) => sum(r) === mx ? `${i}:00–${i + 1}:00` : '').filter(Boolean).join(' และ ');
+  $('#hSub').textContent = total(sel) ? `คนเล่นเยอะสุดช่วง ${top} น.` : sel === today ? 'วันนี้ยังไม่มีคนถ่ายรูป' : 'ไม่มีคนถ่ายรูปในวันนี้';
+  $('#hours').innerHTML = bars(h, h.map((_, i) => `${i}:00–${i + 1}:00 น.`), false);
+  $('#hourLabs').innerHTML = h.map((_, i) => `<span>${i}</span>`).join('');
+  $('#rows').innerHTML = keys.slice().reverse().map(k => `<tr><td>${fmt(k, { weekday: 'short', day: 'numeric', month: 'short' })}</td>${counts(k).map(v => `<td>${v}</td>`).join('')}<td>${total(k)}</td></tr>`).join('');
+}
+async function getList(tag) {
+  const r = await fetch(`https://res.cloudinary.com/yl2gzbew/image/list/${tag}.json`, { cache: 'no-store' });
+  if (r.status === 404) return []; // ยังไม่มีรูป
+  if (!r.ok) throw new Error(r.status);
+  return (await r.json()).resources || [];
+}
+async function load() {
+  try {
+    const lists = await Promise.all(GAMES.map(g => getList(g.tag))), next = {}; // ต้องได้ครบทั้งสามเกม ยอดรวมจะได้ไม่ผิด
+    lists.forEach((l, j) => l.forEach(x => { const ms = Date.parse(x.created_at); if (ms) (next[keyOf(ms)] ||= [[], [], []])[j].push(ms); }));
+    data = next;
+    const today = keyOf(Date.now()), first = Object.keys(data).sort()[0] || today;
+    keys = []; for (let t = Date.parse(first); t <= Date.parse(today); t += DAY) keys.push(new Date(t).toISOString().slice(0, 10));
+    const firstLoad = !sel; if (firstLoad) sel = today;
+    $('#out').hidden = false; draw();
+    if (firstLoad) $('#dayScroll').scrollLeft = 1e6;
+    $('#upd').textContent = 'อัปเดต ' + new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+    $('#msg').textContent = lists.some(l => l.length >= LIMIT) ? 'มีเกมที่รูปเกิน 1,000 ใบแล้ว วันเก่า ๆ อาจนับไม่ครบ' : '';
+  } catch (e) { $('#msg').textContent = 'โหลดข้อมูลจาก Cloudinary ไม่ครบ จะลองใหม่ใน 1 นาที'; }
+}
+document.querySelectorAll('.legend').forEach(l => l.innerHTML = GAMES.map(g => `<span>${keyBox(g)}${g.name}</span>`).join(''));
+$('#days').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const i = b.dataset.i; sel = keys[i]; draw(); $(`#days [data-i="${i}"]`).focus(); };
+const makeCSV = () => '\ufeffวันที่,ต้นไม้,บ้าน,การ์ด,รวม\n' + keys.map(k => [k, ...counts(k), total(k)].join(',')).join('\n');
+$('#csv').onclick = () => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([makeCSV()], { type: 'text/csv' }));
+  a.download = `ohmy-summary-${keyOf(Date.now())}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+load(); setInterval(load, 60000);
+</script>
+</body>
+</html>
