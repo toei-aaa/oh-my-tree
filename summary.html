@@ -20,20 +20,27 @@ p{margin:0;color:var(--mute);font-size:14px}
 .tile b{display:block;font-size:36px;font-weight:600;line-height:1.2}
 .tile span{color:var(--mute);font-size:14px}
 .panel{margin-bottom:14px}
-.scroll{overflow-x:auto;padding-top:14px}
+.scroll{overflow-x:auto;overflow-y:hidden;padding-top:14px}
+#dayScroll{--cw:84px}
 .bars{display:flex;align-items:flex-end;border-bottom:1px solid #bdb5a5;height:200px;min-width:max-content}
-.col{flex:1 0 var(--cw,48px);height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
-  background:none;border:0;padding:0 1px;font:inherit;color:inherit}
+.col{flex:1 0 var(--cw);height:100%;display:flex;gap:2px;justify-content:center;align-items:flex-end;
+  background:none;border:0;padding:0 4px;font:inherit;color:inherit}
 button.col{cursor:pointer;border-radius:6px 6px 0 0}
 button.col:hover,button.col[aria-pressed=true]{background:#efe7d8}
 button.col:focus-visible,.act:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
-.col i{display:block;width:min(24px,70%);margin-top:2px}
-.col em+i{border-radius:4px 4px 0 0;margin-top:0}
+.col span{width:22px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.col i{display:block;width:100%;border-radius:4px 4px 0 0}
+#line{position:relative;touch-action:pan-x pan-y}
+#line svg{display:block}
+#line svg:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#line text{font-size:12px;fill:var(--mute)}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:8px 12px;font-size:13px;white-space:nowrap}
+#tip div{display:flex;justify-content:space-between;gap:16px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:14px}
 .key{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .col em{font-style:normal;font-size:13px;margin-bottom:3px}
 .labs{display:flex;min-width:max-content}
-.labs span{flex:1 0 var(--cw,48px);text-align:center;font-size:12px;color:var(--mute);padding-top:4px;white-space:nowrap}
+.labs span{flex:1 0 var(--cw);text-align:center;font-size:12px;color:var(--mute);padding-top:4px;white-space:nowrap}
 .act{font:inherit;font-size:14px;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums}
 th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
@@ -59,10 +66,10 @@ nav a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
     </div>
     <section class="panel"><h2>แยกตามเกม</h2>
       <table><thead><tr><th>เกม</th><th>วันนี้</th><th>รวมทั้งหมด</th></tr></thead><tbody id="games"></tbody></table></section>
-    <section class="panel"><h2>จำนวนผลงานต่อวัน</h2><p>แตะแท่งเพื่อดูรายชั่วโมงของวันนั้น</p><div class="legend"></div>
+    <section class="panel"><h2>จำนวนผลงานต่อวัน</h2><p>แตะวันเพื่อดูรายชั่วโมงของวันนั้น</p><div class="legend"></div>
       <div class="scroll" id="dayScroll"><div class="bars" id="days"></div><div class="labs" id="dayLabs"></div></div></section>
     <section class="panel"><h2 id="hTitle"></h2><p id="hSub"></p><div class="legend"></div>
-      <div class="scroll" style="--cw:30px"><div class="bars" id="hours" style="height:150px"></div><div class="labs" id="hourLabs"></div></div></section>
+      <div class="scroll" id="hourScroll"><div id="line"></div></div></section>
     <section class="panel"><h2>ตารางรายวัน</h2>
       <table><thead><tr><th>วันที่</th><th>ต้นไม้</th><th>บ้าน</th><th>การ์ด</th><th>รวม</th></tr></thead><tbody id="rows"></tbody></table></section>
     <button class="act" id="csv">ดาวน์โหลดไฟล์ CSV (เปิดใน Excel)</button>
@@ -83,31 +90,55 @@ let data = {}, keys = [], sel = null; // data[วัน] = [เวลาต้�
 const counts = k => (data[k] || NONE).map(a => a.length), total = k => sum(counts(k));
 const keyBox = g => `<span class="key" style="background:${g.color}"></span>`;
 
-// rows: [[ต้นไม้, บ้าน, การ์ด], ...]
-function bars(rows, names, clickable) {
-  const max = Math.max(1, ...rows.map(sum));
+// รายวัน: แท่งของแต่ละเกมวางข้างกัน
+function dayBars() {
+  const rows = keys.map(counts), max = Math.max(1, ...rows.flat());
   return rows.map((r, i) => {
-    const tip = `${names[i]}: รวม ${sum(r)} (${GAMES.map((g, j) => `${g.name} ${r[j]}`).join(', ')})`;
-    const t = clickable ? 'button' : 'div', extra = clickable ? ` data-i="${i}" aria-pressed="${keys[i] === sel}" aria-label="${tip}"` : '';
-    const segs = GAMES.map((g, j) => r[j] ? `<i style="height:${r[j] / max * 80}%;background:${g.color}"></i>` : '').reverse().join('');
-    return `<${t} class="col" title="${tip}"${extra}>${sum(r) ? `<em>${sum(r)}</em>${segs}` : ''}</${t}>`;
+    const tip = `${long(keys[i])}: รวม ${sum(r)} (${GAMES.map((g, j) => `${g.name} ${r[j]}`).join(', ')})`;
+    return `<button class="col" title="${tip}" aria-label="${tip}" data-i="${i}" aria-pressed="${keys[i] === sel}">` + (sum(r) ? GAMES.map((g, j) =>
+      `<span>${r[j] ? `<em>${r[j]}</em><i style="height:${r[j] / max * 85}%;background:${g.color}"></i>` : ''}</span>`).join('') : '') + '</button>';
   }).join('');
 }
+// รายชั่วโมง: กราฟเส้น เกมละเส้น (วันนี้ลากถึงชั่วโมงปัจจุบัน)
+let hrs = [], hov = null;
+function drawLine() {
+  const box = $('#line'), W = Math.max(260, $('#hourScroll').clientWidth), H = 220, L = 30, R = 14, T = 10, B = 26;
+  const last = sel === keyOf(Date.now()) ? new Date(Date.now() + TZ).getUTCHours() : 23;
+  const peak = Math.max(1, ...hrs.flat()), step = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(n => peak / n <= 5) || 1000, max = Math.ceil(peak / step) * step;
+  const x = h => L + h / 23 * (W - L - R), y = v => T + (1 - v / max) * (H - T - B);
+  let g = '';
+  for (let v = 0; v <= max; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? '#ece6da' : '#bdb5a5'}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  for (let h = 0; h < 24; h += W < 420 ? 4 : W < 640 ? 3 : 2) g += `<text x="${x(h)}" y="${H - 6}" text-anchor="middle">${h}:00</text>`;
+  if (hov !== null && hov > last) hov = null;
+  if (hov !== null) g += `<line x1="${x(hov)}" x2="${x(hov)}" y1="${T}" y2="${H - B}" stroke="#8a8478"/>`;
+  GAMES.forEach((gm, j) => {
+    const pts = hrs.slice(0, last + 1).map((r, h) => `${x(h).toFixed(1)},${y(r[j]).toFixed(1)}`);
+    g += `<polyline points="${pts.join(' ')}" fill="none" stroke="${gm.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    hrs.slice(0, last + 1).forEach((r, h) => { if (r[j] || h === hov) g += `<circle cx="${x(h)}" cy="${y(r[j])}" r="${h === hov ? 5 : 4}" fill="${gm.color}" stroke="var(--card)" stroke-width="2"/>`; });
+  });
+  const tip = hov === null ? '' : `<div id="tip"><b>${hov}:00–${hov + 1}:00 น.</b>${GAMES.map((gm, j) => `<div><span>${keyBox(gm)}${gm.name}</span><span>${hrs[hov][j]}</span></div>`).join('')}<div><span>รวม</span><span>${sum(hrs[hov])}</span></div></div>`;
+  const focused = box.contains(document.activeElement);
+  box.style.width = W + 'px';
+  box.innerHTML = `<svg width="${W}" height="${H}" tabindex="0" role="img" aria-label="กราฟเส้นรายชั่วโมง ${long(sel)} ใช้ปุ่มลูกศรซ้ายขวาเพื่อดูแต่ละชั่วโมง">${g}</svg>${tip}`;
+  if (focused) box.firstChild.focus({ preventScroll: true });
+  if (tip) { const w = $('#tip').offsetWidth; $('#tip').style.left = (x(hov) + 12 + w > W ? x(hov) - 12 - w : x(hov) + 12) + 'px'; }
+  box.hourAt = px => Math.max(0, Math.min(last, Math.round((px - L) / (W - L - R) * 23)));
+}
+const setHov = h => { if (h !== hov) { hov = h; drawLine(); } };
 function draw() {
   const today = keyOf(Date.now()), best = keys.reduce((a, k) => total(k) > total(a) ? k : a, keys[0]);
   $('#tToday').textContent = total(today);
   $('#tAll').textContent = sum(keys.map(total)).toLocaleString('th-TH');
   $('#tMax').textContent = total(best); $('#tMaxDay').textContent = 'ผลงาน · ' + fmt(best, { day: 'numeric', month: 'short' });
   $('#games').innerHTML = GAMES.map((g, j) => `<tr><td>${keyBox(g)}${g.name}</td><td>${counts(today)[j]}</td><td>${sum(keys.map(k => counts(k)[j]))}</td></tr>`).join('');
-  $('#days').innerHTML = bars(keys.map(counts), keys.map(long), true);
+  $('#days').innerHTML = dayBars();
   $('#dayLabs').innerHTML = keys.map(k => `<span>${fmt(k, { day: 'numeric', month: 'short' })}</span>`).join('');
-  const h = Array.from({ length: 24 }, () => [0, 0, 0]);
+  const h = hrs = Array.from({ length: 24 }, () => [0, 0, 0]);
   (data[sel] || NONE).forEach((a, j) => a.forEach(ms => h[new Date(ms + TZ).getUTCHours()][j]++));
   $('#hTitle').textContent = 'รายชั่วโมง ' + long(sel);
   const mx = Math.max(...h.map(sum)), top = h.map((r, i) => sum(r) === mx ? `${i}:00–${i + 1}:00` : '').filter(Boolean).join(' และ ');
   $('#hSub').textContent = total(sel) ? `คนเล่นเยอะสุดช่วง ${top} น.` : sel === today ? 'วันนี้ยังไม่มีคนถ่ายรูป' : 'ไม่มีคนถ่ายรูปในวันนี้';
-  $('#hours').innerHTML = bars(h, h.map((_, i) => `${i}:00–${i + 1}:00 น.`), false);
-  $('#hourLabs').innerHTML = h.map((_, i) => `<span>${i}</span>`).join('');
+  drawLine();
   $('#rows').innerHTML = keys.slice().reverse().map(k => `<tr><td>${fmt(k, { weekday: 'short', day: 'numeric', month: 'short' })}</td>${counts(k).map(v => `<td>${v}</td>`).join('')}<td>${total(k)}</td></tr>`).join('');
 }
 async function getList(tag) {
@@ -131,7 +162,16 @@ async function load() {
   } catch (e) { $('#msg').textContent = 'โหลดข้อมูลจาก Cloudinary ไม่ครบ จะลองใหม่ใน 1 นาที'; }
 }
 document.querySelectorAll('.legend').forEach(l => l.innerHTML = GAMES.map(g => `<span>${keyBox(g)}${g.name}</span>`).join(''));
-$('#days').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const i = b.dataset.i; sel = keys[i]; draw(); $(`#days [data-i="${i}"]`).focus(); };
+$('#days').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const i = b.dataset.i; sel = keys[i]; hov = null; draw(); $(`#days [data-i="${i}"]`).focus(); };
+const at = e => $('#line').hourAt(e.clientX - $('#line').getBoundingClientRect().left);
+$('#line').addEventListener('pointermove', e => setHov(at(e)));
+$('#line').addEventListener('pointerdown', e => setHov(at(e)));
+$('#line').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') setHov(null); });
+$('#line').addEventListener('keydown', e => {
+  const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return;
+  e.preventDefault(); setHov(Math.max(0, Math.min($('#line').hourAt(1e6), hov === null ? 12 : hov + d)));
+});
+addEventListener('resize', () => { if (!$('#out').hidden) drawLine(); });
 const makeCSV = () => '\ufeffวันที่,ต้นไม้,บ้าน,การ์ด,รวม\n' + keys.map(k => [k, ...counts(k), total(k)].join(',')).join('\n');
 $('#csv').onclick = () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([makeCSV()], { type: 'text/csv' }));
