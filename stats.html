@@ -20,7 +20,7 @@ p{margin:0;color:var(--mute);font-size:14px}
 .tile b{display:block;font-size:36px;font-weight:600;line-height:1.2}
 .tile span{color:var(--mute);font-size:14px}
 .panel{margin-bottom:14px}
-.scroll{overflow-x:auto;padding-top:14px}
+.scroll{overflow-x:auto;overflow-y:hidden;padding-top:14px}
 .bars{display:flex;align-items:flex-end;border-bottom:1px solid #bdb5a5;height:200px;min-width:max-content}
 .col{flex:1 0 var(--cw,48px);height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
   background:none;border:0;padding:0 1px;font:inherit;color:inherit}
@@ -29,6 +29,12 @@ button.col:hover,button.col[aria-pressed=true]{background:#efe7d8}
 button.col:focus-visible,.act:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 .col i{display:block;width:min(24px,70%);background:var(--bar);border-radius:4px 4px 0 0}
 .col em{font-style:normal;font-size:13px;margin-bottom:3px}
+#line{position:relative;touch-action:pan-x pan-y}
+#line svg{display:block}
+#line svg:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#line text{font-size:12px;fill:var(--mute)}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:8px 12px;font-size:13px;white-space:nowrap}
+#tip b{display:block;font-weight:500}
 .labs{display:flex;min-width:max-content}
 .labs span{flex:1 0 var(--cw,48px);text-align:center;font-size:12px;color:var(--mute);padding-top:4px;white-space:nowrap}
 .act{font:inherit;font-size:14px;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -57,7 +63,7 @@ nav a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
     <section class="panel"><h2>จำนวนต้นไม้ต่อวัน</h2><p>แตะแท่งเพื่อดูรายชั่วโมงของวันนั้น</p>
       <div class="scroll" id="dayScroll"><div class="bars" id="days"></div><div class="labs" id="dayLabs"></div></div></section>
     <section class="panel"><h2 id="hTitle"></h2><p id="hSub"></p>
-      <div class="scroll" style="--cw:30px"><div class="bars" id="hours" style="height:150px"></div><div class="labs" id="hourLabs"></div></div></section>
+      <div class="scroll" id="hourScroll"><div id="line"></div></div></section>
     <section class="panel"><h2>ตารางรายวัน</h2>
       <table><thead><tr><th>วันที่</th><th>จำนวนต้น</th></tr></thead><tbody id="rows"></tbody></table></section>
     <button class="act" id="csv">ดาวน์โหลดไฟล์ CSV (เปิดใน Excel)</button>
@@ -78,6 +84,28 @@ function bars(vals, tips, clickable) {
     return `<${t} class="col" title="${tips[i]}"${extra}>${v ? `<em>${v}</em><i style="height:${v / max * 82}%"></i>` : ''}</${t}>`;
   }).join('');
 }
+// รายชั่วโมง: กราฟเส้น (วันนี้ลากถึงชั่วโมงปัจจุบัน)
+let hrs = [], hov = null;
+function drawLine() {
+  const box = $('#line'), W = Math.max(260, $('#hourScroll').clientWidth), H = 220, L = 30, R = 14, T = 10, B = 26;
+  const last = sel === keyOf(Date.now()) ? new Date(Date.now() + TZ).getUTCHours() : 23;
+  const peak = Math.max(1, ...hrs), step = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(n => peak / n <= 5) || 1000, max = Math.ceil(peak / step) * step;
+  const x = h => L + h / 23 * (W - L - R), y = v => T + (1 - v / max) * (H - T - B), pts = hrs.slice(0, last + 1);
+  let g = '';
+  for (let v = 0; v <= max; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? '#ece6da' : '#bdb5a5'}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  for (let h = 0; h < 24; h += W < 420 ? 4 : W < 640 ? 3 : 2) g += `<text x="${x(h)}" y="${H - 6}" text-anchor="middle">${h}:00</text>`;
+  if (hov !== null && hov > last) hov = null;
+  if (hov !== null) g += `<line x1="${x(hov)}" x2="${x(hov)}" y1="${T}" y2="${H - B}" stroke="#8a8478"/>`;
+  g += `<polyline points="${pts.map((v, h) => `${x(h).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--bar)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  pts.forEach((v, h) => { if (v || h === hov) g += `<circle cx="${x(h)}" cy="${y(v)}" r="${h === hov ? 5 : 4}" fill="var(--bar)" stroke="var(--card)" stroke-width="2"/>`; });
+  const tip = hov === null ? '' : `<div id="tip"><b>${hrs[hov]} ต้น</b>${hov}:00–${hov + 1}:00 น.</div>`;
+  const focused = box.contains(document.activeElement);
+  box.innerHTML = `<svg width="${W}" height="${H}" tabindex="0" role="img" aria-label="กราฟเส้นรายชั่วโมง ${long(sel)} ใช้ปุ่มลูกศรซ้ายขวาเพื่อดูแต่ละชั่วโมง">${g}</svg>${tip}`;
+  if (focused) box.firstChild.focus({ preventScroll: true });
+  if (tip) { const w = $('#tip').offsetWidth; $('#tip').style.left = (x(hov) + 12 + w > W ? x(hov) - 12 - w : x(hov) + 12) + 'px'; }
+  box.hourAt = px => Math.max(0, Math.min(last, Math.round((px - L) / (W - L - R) * 23)));
+}
+const setHov = h => { if (h !== hov) { hov = h; drawLine(); } };
 function draw() {
   const today = keyOf(Date.now()), n = k => (data[k] || []).length;
   const best = keys.reduce((a, k) => n(k) > n(a) ? k : a, keys[0]);
@@ -86,13 +114,12 @@ function draw() {
   $('#tMax').textContent = n(best); $('#tMaxDay').textContent = 'ต้น · ' + fmt(best, { day: 'numeric', month: 'short' });
   $('#days').innerHTML = bars(keys.map(n), keys.map(k => `${long(k)}: ${n(k)} ต้น`), true);
   $('#dayLabs').innerHTML = keys.map(k => `<span>${fmt(k, { day: 'numeric', month: 'short' })}</span>`).join('');
-  const h = Array(24).fill(0); (data[sel] || []).forEach(ms => h[new Date(ms + TZ).getUTCHours()]++);
+  const h = hrs = Array(24).fill(0); (data[sel] || []).forEach(ms => h[new Date(ms + TZ).getUTCHours()]++);
   $('#hTitle').textContent = 'รายชั่วโมง ' + long(sel);
   const mx = Math.max(...h), top = h.map((v, i) => v === mx ? `${i}:00–${i + 1}:00` : '').filter(Boolean).join(' และ ');
   $('#hSub').textContent = n(sel) ? `คนเล่นเยอะสุดช่วง ${top} น.` : 'วันนี้ยังไม่มีคนถ่ายรูป';
   if (!n(sel) && sel !== today) $('#hSub').textContent = 'ไม่มีคนถ่ายรูปในวันนี้';
-  $('#hours').innerHTML = bars(h, h.map((v, i) => `${i}:00–${i + 1}:00 น.: ${v} ต้น`), false);
-  $('#hourLabs').innerHTML = h.map((_, i) => `<span>${i}</span>`).join('');
+  drawLine();
   $('#rows').innerHTML = keys.slice().reverse().map(k => `<tr><td>${long(k)}</td><td>${n(k)}</td></tr>`).join('');
 }
 async function load() {
@@ -111,7 +138,16 @@ async function load() {
     $('#msg').textContent = list.length >= LIMIT ? 'รูปเกิน 1,000 ใบแล้ว วันเก่า ๆ อาจนับไม่ครบ' : '';
   } catch (e) { $('#msg').textContent = 'โหลดข้อมูลจาก Cloudinary ไม่ได้ จะลองใหม่ใน 1 นาที'; }
 }
-$('#days').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; sel = keys[b.dataset.i]; const i = b.dataset.i; draw(); $(`#days [data-i="${i}"]`).focus(); };
+$('#days').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; sel = keys[b.dataset.i]; const i = b.dataset.i; hov = null; draw(); $(`#days [data-i="${i}"]`).focus(); };
+const at = e => $('#line').hourAt(e.clientX - $('#line').getBoundingClientRect().left);
+$('#line').addEventListener('pointermove', e => setHov(at(e)));
+$('#line').addEventListener('pointerdown', e => setHov(at(e)));
+$('#line').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') setHov(null); });
+$('#line').addEventListener('keydown', e => {
+  const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return;
+  e.preventDefault(); setHov(Math.max(0, Math.min($('#line').hourAt(1e6), hov === null ? 12 : hov + d)));
+});
+addEventListener('resize', () => { if (!$('#out').hidden) drawLine(); });
 $('#csv').onclick = () => {
   const csv = '\ufeffวันที่,จำนวนต้น\n' + keys.map(k => `${k},${(data[k] || []).length}`).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
